@@ -10,3 +10,28 @@ ASL-LEX	Sign linguistics (handshape, location, movement)	Check terms before use	
 Kaggle asl-signs / asl-fingerspelling	MediaPipe landmarks	Competition rules	Not used until terms are confirmed	
 Lens Studio ASL Fingerspelling template (SignAll)	Prior-art model	Snap / SignAll terms	Study only	
 Lesson videos	Real signer demonstrations	To be contracted	Shown in the app	Paid, credited Deaf signer.
+
+## Versions, access and status (updated 2026-11-25)
+
+Nothing has been downloaded yet. Fill in the exact version / date / checksum when each is downloaded.
+
+| Source | Where | Version | How we get it | Status |
+|---|---|---|---|---|
+| FSboard | Kaggle dataset `googleai/fsboard` (link from the paper, arXiv 2407.15806) | TBD at download | `python -m ml.download fsboard` (needs a Kaggle account + API token) | Not downloaded. Needs Landen's OK to create/use a Kaggle account and accept any Kaggle terms. Paper says CC BY 4.0, 147 Deaf signers, signer-disjoint splits (117/15/15). Its use terms ask to blur faces in publications and not to identify signers. |
+| PopSign ASL v1.0 | signdata.cc.gatech.edu/data/popsign_v1_0/ (per-sign .tar of videos) | v1.0 | `python -m ml.download popsign --all-vocab` | Not downloaded. Open access, CC BY 4.0, no account. Of our 25 signs, its "game" list has: hello, thank you, please, yes, no, water, bad, and MINE/MY ("Minemy"). The other 17 signs need another source. |
+| NVIDIA Signs | application | — | not scripted | TODO(license): apply for access; read the license before training. Needed for most of the 25 signs. |
+| ASL Citizen | Microsoft Research | — | not scripted | TODO(license): research/evaluation only; commercial use needs written permission. |
+| Kaggle asl-signs / asl-fingerspelling | Kaggle competitions | — | not scripted | TODO(license): competition rules not accepted. |
+
+### Tools and models (not datasets)
+
+| Tool | License | Use |
+|---|---|---|
+| MediaPipe Holistic (`mediapipe` Python package) | Apache 2.0 | Landmarks on the RTX server and for PopSign extraction |
+| onnxruntime-gpu, TensorRT | MIT; NVIDIA TensorRT license | Inference on the RTX server |
+| `shared/templates_draft.json` | Ours | Draft handshape targets written from the standard ASL manual alphabet. Not measured, not advisor-reviewed. |
+
+### Attribution text to ship (once the data is actually used)
+
+* "This product uses the FSboard dataset (Georg et al., CVPR 2025), licensed under CC BY 4.0."
+* "This product uses the PopSign ASL v1.0 dataset (Starner et al., NeurIPS 2023 Datasets & Benchmarks), licensed under CC BY 4.0."
