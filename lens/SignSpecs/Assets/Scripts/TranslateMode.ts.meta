@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/a0bff02f-9125-43cd-a835-3683f18f0dca>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> d3081e49-4763-4330-a1c3-9b242c5d99df
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> d3081e49-4763-4330-a1c3-9b242c5d99df
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b7a04c86-ff5d-4a78-b42b-5eaec3561231
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b7a04c86-ff5d-4a78-b42b-5eaec3561231>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: d987bf08-4983-4f88-aac0-6cb23a1ec990
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    client: false
+    indicator: false
+    overlay: false
+    speakAloud: false
+    startActive: false
+    statusText: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - client: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      camera: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      overlay: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      indicator: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      speakAloud: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      startActive: false
+      statusText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 client
+    - // @input AssignableType_2 camera
+    - // @input AssignableType_3 overlay
+    - // @input AssignableType_4 indicator
+    - // @input AssignableType_5 speakAloud
+    - '// @input bool startActive {"hint":"Start Translate mode as soon as the Lens opens (handy for the first device test)"}'
+    - '// @input Component.Text statusText {"hint":"Optional debug text for connection / camera status"}'

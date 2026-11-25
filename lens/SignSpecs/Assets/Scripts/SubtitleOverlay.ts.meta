@@ -1,0 +1,74 @@
+- !<AssetImportMetadata/d84936b6-14fc-4cd6-8d55-e619e8cea1a5>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 55636e2b-9a0f-4328-9c14-6d08d4b9fe28
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 55636e2b-9a0f-4328-9c14-6d08d4b9fe28
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 7dbb1733-d574-46a2-a770-d4416f061b0f
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/7dbb1733-d574-46a2-a770-d4416f061b0f>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 27d46e3c-46bf-4edc-a964-f60607132e46
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    anchorRoot: false
+    cameraAspect: false
+    cameraHFovDeg: false
+    confidenceText: false
+    confidenceThreshold: false
+    coverageLabel: false
+    distanceCm: false
+    headCamera: false
+    liftCm: false
+    subtitleText: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - anchorRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      subtitleText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      confidenceText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      headCamera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      cameraHFovDeg: !<float> 64.000000
+      cameraAspect: 1.333000
+      distanceCm: !<float> 100.000000
+      liftCm: !<float> 12.000000
+      confidenceThreshold: 0.600000
+      coverageLabel: Fingerspelling A–Z + 25 signs
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject anchorRoot {"hint":"Scene object that holds the subtitle (moved to sit above the signer)"}'
+    - // @input Component.Text subtitleText
+    - '// @input Component.Text confidenceText {"hint":"Small text under the subtitle: confidence meter + status"}'
+    - "// @input SceneObject headCamera {\"hint\":\"The wearer's camera (Camera object in the scene)\"}"
+    - '// @input float cameraHFovDeg = 64 {"hint":"Approximate horizontal field of view of the RGB camera, degrees. Calibrate on device."}'
+    - // @input float cameraAspect = 1.333
+    - '// @input float distanceCm = 100 {"hint":"Assumed distance to the signer (the brief targets 0.5–1.5 m)"}'
+    - // @input float liftCm = 12
+    - // @input float confidenceThreshold = 0.6
+    - '// @input string coverageLabel = "Fingerspelling A–Z + 25 signs"'

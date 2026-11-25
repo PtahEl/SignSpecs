@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/3421be8b-810e-4b03-a06a-9384a9872f93>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> f941e3f0-97ac-4cbe-8d98-be5c21dbb1e5
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> f941e3f0-97ac-4cbe-8d98-be5c21dbb1e5
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 3db52187-4bfb-400a-aa38-0babc9d5e0b9
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/3db52187-4bfb-400a-aa38-0babc9d5e0b9>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 746807fc-2124-43a2-91ec-6dd06af42dce
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    client: false
+    imageSmallerDimension: false
+    jpegQuality: false
+    sendFps: false
+    useStreamingSession: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - client: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      useStreamingSession: true
+      sendFps: !<float> 12.000000
+      imageSmallerDimension: !<float> 480.000000
+      jpegQuality: !<float> 1.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 client
+    - '// @input bool useStreamingSession = true {"hint":"Use the SPECS StreamingSession API (recommended). Off = older requestCamera texture path."}'
+    - '// @input float sendFps = 12 {"hint":"Frames per second to send. 10–15 is plenty for fingerspelling and keeps Wi-Fi load low."}'
+    - '// @input float imageSmallerDimension = 480 {"hint":"Smaller side of the requested texture for the requestCamera path (pixels)"}'
+    - '// @input float jpegQuality = 1 {"widget":"combobox", "values":[{"label":"MaximumCompression", "value":0}, {"label":"LowQuality", "value":1}, {"label":"IntermediateQuality", "value":2}]}'

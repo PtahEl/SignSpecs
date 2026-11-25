@@ -1,0 +1,63 @@
+- !<AssetImportMetadata/57b05c37-4f49-4566-9db3-37e48822b55b>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a9ea3ffd-9455-4869-a9ad-88c5343c1587
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a9ea3ffd-9455-4869-a9ad-88c5343c1587
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c8870445-5e80-48a3-a6f8-50892b794fd2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c8870445-5e80-48a3-a6f8-50892b794fd2>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 1f5fd44b-81fc-4a44-9294-915632c782c4
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    client: false
+    debugText: false
+    joints: false
+    templatesJson: false
+    trackedHandIsLeft: false
+    tracker: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - tracker: !<reference.ObjectTracking3D> 00000000-0000-0000-0000-000000000000
+      joints: !<reference.SceneObject[]>
+        []
+      trackedHandIsLeft: false
+      client: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      templatesJson: ""
+      debugText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Component.ObjectTracking3D tracker {"hint":"ObjectTracking3D component of the hand tracker"}'
+    - '// @input SceneObject[] joints {"hint":"21 joint objects in MediaPipe order"}'
+    - // @input bool trackedHandIsLeft
+    - // @input AssignableType_1 client
+    - '// @input string templatesJson {"hint":"Paste shared/templates_draft.json here (whole file)"}'
+    - // @input Component.Text debugText

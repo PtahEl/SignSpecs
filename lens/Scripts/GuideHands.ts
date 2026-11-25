@@ -8,7 +8,7 @@
  * denormalize() below (target normalized points → the wearer's current palm frame).
  * All targets need the Deaf ASL advisor's review before launch.
  */
-import { SIK } from "SpectaclesInteractionKit.lspkg/SIK";
+import { IK } from "InteractionKit.lspkg/IK";
 import { sikToLandmarks } from "./HandPose";
 import { FINGER_NAMES, Vec3 } from "./Normalize";
 import { Match, TemplateMatcher, worldToImageAxes } from "./TemplateMatcher";
@@ -42,7 +42,7 @@ export class GuideHands extends BaseScriptComponent {
 
   private tick(): void {
     if (!this.matcher) return;
-    const hand: any = SIK.HandInputData.getHand(this.handedness as any);
+    const hand: any = IK.HandInputData.getHand(this.handedness as any);
     if (!hand || !hand.isTracked()) {
       if (this.hintText) this.hintText.text = "Show your " + this.handedness + " hand";
       return;

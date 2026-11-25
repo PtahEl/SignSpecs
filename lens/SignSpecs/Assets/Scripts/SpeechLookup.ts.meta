@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/d2aa5d9c-f87d-4670-a5ee-64a0e4021619>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 76fa4e2c-2f10-4745-bffd-b2ba12edb66e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 76fa4e2c-2f10-4745-bffd-b2ba12edb66e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 42123267-3b83-4bb1-b682-aab5d07f1a5f
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/42123267-3b83-4bb1-b682-aab5d07f1a5f>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 38b26373-f687-4d8b-a033-a272796048f0
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    lessons: false
+    vocabularyJson: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - lessons: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      vocabularyJson: ""
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 lessons
+    - '// @input string vocabularyJson {"hint":"Paste shared/vocabulary.json"}'

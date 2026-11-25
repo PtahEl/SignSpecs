@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/740c16f7-6497-4733-8240-30ee8b029afc>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 56a39870-82e2-490c-8c8e-29095f0a257b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 56a39870-82e2-490c-8c8e-29095f0a257b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6e4b7ceb-6572-473b-aec6-178307beecee
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6e4b7ceb-6572-473b-aec6-178307beecee>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: f3479b40-7d0a-40ee-81a1-01e43a0e24ee
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    activeText: false
+    dot: false
+    label: false
+    root: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - root: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      label: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      activeText: ● Translating — not recording
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject root
+    - // @input SceneObject dot
+    - // @input Component.Text label
+    - '// @input string activeText = "● Translating — not recording"'

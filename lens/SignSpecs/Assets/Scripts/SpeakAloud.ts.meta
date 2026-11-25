@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/ee6f1b06-3059-4277-9019-bd37815b6e34>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> b98f4b70-ffe5-492c-a3a0-9706ee402cb5
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> b98f4b70-ffe5-492c-a3a0-9706ee402cb5
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 83bded99-c619-4b11-8b49-f32109a27da0
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/83bded99-c619-4b11-8b49-f32109a27da0>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 0399554d-33fe-406e-b64f-548a8a3bcd60
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    enabledAtStart: false
+    textToSpeechModule: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - textToSpeechModule: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      audio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      enabledAtStart: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 textToSpeechModule
+    - // @input Component.AudioComponent audio
+    - // @input bool enabledAtStart

@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/b8f28729-aa27-4842-9f91-7fb35a7172c3>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 61d5dcf2-ba7e-455e-816d-5207c31a33f3
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 61d5dcf2-ba7e-455e-816d-5207c31a33f3
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 16a6173b-cc9f-44a0-9f67-51da4abfac1e
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/16a6173b-cc9f-44a0-9f67-51da4abfac1e>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ef2dba10-5ec7-4926-8007-2e441909d247
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    debugText: false
+    handedness: false
+    label: false
+    maxSeconds: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - handedness: right
+      label: A
+      maxSeconds: !<float> 3.000000
+      debugText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input string handedness = "right"'
+    - '// @input string label = "A" {"hint":"Letter or sign id being recorded"}'
+    - // @input float maxSeconds = 3
+    - // @input Component.Text debugText

@@ -8,10 +8,10 @@
  * Copy them into data/recorded/*.jsonl on the PC (git-ignored) and convert with
  * `python -m ml.recorded_to_shards` (TODO: write once the first takes exist).
  *
- * SIK: SIK.HandInputData.getHand("left" | "right") → TrackedHand; keypoints like hand.indexTip.position.
- * Verify the import path and keypoint names against the SIK package in your project.
+ * SIK: IK.HandInputData.getHand("left" | "right") → TrackedHand; keypoints like hand.indexTip.position.
+ * Package in Lens Studio 5.25 for SPECS: InteractionKit.lspkg (import from "InteractionKit.lspkg/IK").
  */
-import { SIK } from "SpectaclesInteractionKit.lspkg/SIK";
+import { IK } from "InteractionKit.lspkg/IK";
 import { sikToLandmarks } from "./HandPose";
 import { handAxes, normalizeFlat } from "./Normalize";
 import { worldToImageAxes } from "./TemplateMatcher";
@@ -45,7 +45,7 @@ export class RecordMode extends BaseScriptComponent {
 
   private tick(): void {
     if (!this.recording) return;
-    const hand: any = SIK.HandInputData.getHand(this.handedness as any);
+    const hand: any = IK.HandInputData.getHand(this.handedness as any);
     if (hand && hand.isTracked()) {
       const pts = sikToLandmarks((name) => (hand[name] ? hand[name].position : null));
       if (pts) {

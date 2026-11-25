@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/ed972784-b0f6-482a-8876-3caf23361249>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> fb605b15-c355-454c-aa1a-688ab496c3aa
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> fb605b15-c355-454c-aa1a-688ab496c3aa
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 2f604ba3-d077-4349-beff-4b660402f241
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/2f604ba3-d077-4349-beff-4b660402f241>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 6fd04e90-068a-42de-8d04-8268aa8357f7
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    correctPauseSeconds: false
+    guide: false
+    letters: false
+    titleText: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - guide: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      titleText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      letters: "A,B,C,D,E"
+      correctPauseSeconds: !<float> 1.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 guide
+    - // @input Component.Text titleText
+    - '// @input string letters = "A,B,C,D,E" {"hint":"Comma-separated letters for this lesson"}'
+    - // @input float correctPauseSeconds = 1

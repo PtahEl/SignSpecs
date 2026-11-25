@@ -5,25 +5,28 @@ Do not use Lens Studio 5.15.xx or the Spectacles (2024) docs and samples: the 5.
 "The following is for SPECS 27, and not Spectacles (2024)". When a doc page is marked "legacy
 Spectacles (2024) documentation", use its docs.lensstudio.com equivalent instead.
 
-All scripts live in `lens/Scripts/` so they can be dropped into the project's `Assets/Scripts/`.
-The Lens Studio project itself is created at `lens/SignSpecs/` (its `Cache/` and `Workspaces/`
-folders are git-ignored).
+Scripts are written and tested in `lens/Scripts/`. The Lens Studio project is committed at
+`lens/SignSpecs/` (Lens Studio 5.25, Base Template with Interaction Kit, target SPECS), and Lens Studio
+compiles the copy in `lens/SignSpecs/Assets/Scripts/`. Keep the two identical:
+`npm --prefix lens test` fails if they differ. `Cache/`, `Workspaces/` and Lens Studio's local
+agent files (`.mcp.json`, `.vscode/`, `ls-live-instance.json`…) are git-ignored.
 
-## 1. Create the project
+Status 2026-11-25: project created, all scripts import, **"TypeScript compilation succeeded"** in
+Lens Studio 5.25. The Translate scene objects (section 2) are not wired yet.
 
-1. Install Lens Studio 5.23+ (lensstudio.com/download). Sign in with the Snap developer account you
-   used for SubSpecs.
-2. Home screen → **New Project** → choose the **SPECS** template (the one that includes the
-   Spectacles Interaction Kit, SIK). Save it as `lens/SignSpecs/` inside this repo.
-3. Check SIK is present: Asset Browser → `SpectaclesInteractionKit.lspkg`. If it is missing:
-   Asset Library → search "Spectacles Interaction Kit" → Install.
+## 1. Open the project
+
+1. Install Lens Studio 5.23+ (5.25 used here). Sign in with the Snap developer account you used for SubSpecs.
+2. Open `lens/SignSpecs/SignSpecs.esproj`.
+3. Interaction Kit is in Asset Browser → Packages → `InteractionKit.lspkg` (the 5.25 name; older
+   docs call it `SpectaclesInteractionKit.lspkg`). Scripts import it as `import { IK } from "InteractionKit.lspkg/IK"`.
 4. Copy over the settings that worked for SubSpecs (device type override, preview settings,
    Lens name/icon style). Publisher name: **ARt Emerged Studios**.
 5. Project Settings → enable **Experimental APIs** (needed for `ws://` to the PC on the local
    network, and for camera + internet together during development). Lenses with Experimental APIs
    cannot be published; see "Publishing" below.
 6. Asset Browser → **+** → add **Internet Module** (and **Text To Speech Module** for speak-aloud).
-7. Drag `lens/Scripts/` into `Assets/Scripts/`. Lens Studio compiles the TypeScript on import.
+7. After changing a script in `lens/Scripts/`, copy it into `lens/SignSpecs/Assets/Scripts/`.
    `Experiments/` holds the Path A / Path B tests; they can stay disabled.
 
 ## 2. Scene setup for Translate mode
@@ -42,8 +45,9 @@ Create these objects (names are suggestions):
 Hook `TranslateMode.toggle()` to a SIK PinchButton/ToggleButton when you want an on/off control
 (and `toggleSpeakAloud()`, `clearSubtitles()` to two more buttons).
 
-Never commit the PC's IP address or the token: they are typed into the Inspector, and the project
-files that hold them should be reviewed before each commit (`git diff lens/SignSpecs`).
+Never commit the PC's IP address or the token: they are typed into the Inspector and saved in
+`Assets/Scene.scene`. `npm --prefix lens test` fails if the scene holds a ws:// address, an IP or a
+token. Clear both fields (or revert the scene) before committing.
 
 ## 3. Device test checklist (first subtitle)
 

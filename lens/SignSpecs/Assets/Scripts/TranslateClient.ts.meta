@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/733f11cf-ee3e-4bfa-8d32-030e71554896>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 9b8be38e-927d-4514-8493-6e2846fa66d0
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 9b8be38e-927d-4514-8493-6e2846fa66d0
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 2c22277f-7b1f-45ab-a0b6-5039463f4d3a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/2c22277f-7b1f-45ab-a0b6-5039463f4d3a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: add4371c-5b5b-4db1-8f63-894221e26710
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    internetModule: false
+    reconnectSeconds: false
+    serverUrl: false
+    sharedToken: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - internetModule: !<reference.InternetModule> 00000000-0000-0000-0000-000000000000
+      serverUrl: "ws://PC_LAN_IP:8765"
+      sharedToken: ""
+      reconnectSeconds: !<float> 2.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.InternetModule internetModule
+    - '// @input string serverUrl = "ws://PC_LAN_IP:8765" {"hint":"ws://<RTX PC LAN address>:8765 — type it in the Inspector, never commit it"}'
+    - "// @input string sharedToken {\"hint\":\"Same value as SIGNSPECS_SHARED_TOKEN in the server's .env\"}"
+    - // @input float reconnectSeconds = 2

@@ -1,0 +1,74 @@
+- !<AssetImportMetadata/c0f22065-0ca9-4a9b-9956-29571a35cd97>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> f72618ba-05c9-47db-b856-904b5c196e28
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> f72618ba-05c9-47db-b856-904b5c196e28
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a7053792-b16f-44f7-bc9d-17f54a912af3
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a7053792-b16f-44f7-bc9d-17f54a912af3>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 23732f39-7fc5-40ea-bc7e-e749867637fe
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraTexture: false
+    client: false
+    cropFraction: false
+    debugText: false
+    handIsLeft: false
+    inputName: false
+    inputSize: false
+    mlComponent: false
+    outputName: false
+    templatesJson: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - mlComponent: !<reference.MLComponent> 00000000-0000-0000-0000-000000000000
+      cameraTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      inputName: input
+      outputName: landmarks
+      inputSize: !<float> 224.000000
+      cropFraction: 0.500000
+      handIsLeft: false
+      client: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      templatesJson: ""
+      debugText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Component.MLComponent mlComponent
+    - // @input Asset.Texture cameraTexture
+    - '// @input string inputName = "input"'
+    - '// @input string outputName = "landmarks"'
+    - '// @input float inputSize = 224 {"hint":"Input size the model expects, pixels"}'
+    - // @input float cropFraction = 0.5
+    - // @input bool handIsLeft
+    - // @input AssignableType_1 client
+    - // @input string templatesJson
+    - // @input Component.Text debugText

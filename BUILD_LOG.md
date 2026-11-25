@@ -49,3 +49,37 @@ Decisions: the goal is a working, viable sign-to-subtitle translator that can al
 Translate mode (subtitles above the signer) is Priority 1; Teach mode is Priority 2 and reuses
 the same recognizer. Build order rewritten so the first demo is a fingerspelled name appearing as a
 subtitle above the person signing.
+2026-11-25 — Day 1: Translate pipeline written end to end
+Goal: go from Day 0 docs to a first build of Translate mode (Specs camera → RTX server → subtitle).
+Done:
+Scaffolded the repo: shared/ (vocabulary of 26 letters plus 25 signs, SIK-to-MediaPipe joint map,
+draft handshape templates, parity fixtures), ml/, server/, lens/, docs/.
+ML pipeline (ml/): hand-local normalization (spec in docs/normalization.md), PopSign and FSboard
+download scripts, MediaPipe extraction, signer-disjoint splits, three models (static letter MLP,
+fingerspelling CTC, sign GRU), ONNX and TensorRT export. Tested on synthetic data only; nothing trained yet.
+RTX server (server/): WebSocket server with a shared token, MediaPipe Holistic landmarks, a recognizer
+that falls back to template matching until trained models exist, and a subtitle decoder (letters
+build into words, "not recognized" when unsure). Frames stay in memory and only the newest is processed.
+Webcam test tool (server/capture_stream.py) to try it without Specs.
+Lens (lens/): camera streaming, WebSocket client, subtitle anchored above the signer, a visible
+"Translating — not recording" indicator, speak-aloud, Path A / Path B experiment scripts, and the
+Teach mode foundations (Guide Hands, lesson flow, record mode).
+Created the Lens Studio 5.25 project for SPECS (Base Template with Interaction Kit) and imported all
+scripts: TypeScript compilation succeeded. The project is committed at lens/SignSpecs/.
+Tests: 49 Python tests and 13 Node tests pass (Python and TypeScript normalization agree on shared fixtures).
+Not done yet: Translate scene objects are not wired in Lens Studio; nothing has run on Specs hardware;
+no model is trained; no accuracy has been measured (docs/accuracy.md stays empty until it is).
+Media: media/2026-11-25/README.md lists the eight captures to take at the first hardware test.
+Problems / fixes:
+Lens Studio 5.25 names the Interaction Kit package InteractionKit.lspkg (singleton IK), not
+SpectaclesInteractionKit.lspkg (SIK). Imports fixed; compile now succeeds.
+Server events overwrote the message type field; renamed the payload key to "event".
+Decisions:
+Path C (stream to the RTX server) is the main Translate path; Paths A and B stay as on-device experiments.
+Splits are always signer-disjoint, so accuracy reflects people the model has never seen.
+Static letter labels come from CTC forced alignment over FSboard sequences.
+Template matching on draft handshapes is v0 until a model is trained. Templates are drafts, not advisor-reviewed.
+Development uses ws:// with Experimental APIs (not publishable). Publishing will need wss:// and
+Snap's Transparent Permission for camera plus internet.
+Next: run the server webcam test on the RTX PC, then wire the Translate scene and push the Lens to
+Specs for the first subtitle; get PopSign downloaded and decide on FSboard (Kaggle account) to train.

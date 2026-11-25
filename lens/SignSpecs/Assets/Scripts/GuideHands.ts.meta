@@ -1,0 +1,66 @@
+- !<AssetImportMetadata/d53524ce-3e06-4327-bd5d-9384345707f6>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c8ccfd97-6b72-4658-a91a-abf2247d738c
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c8ccfd97-6b72-4658-a91a-abf2247d738c
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 27b6a63f-d3cf-4831-9b0f-2ced5c79ad42
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/27b6a63f-d3cf-4831-9b0f-2ced5c79ad42>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 6624b588-d2ff-4011-aac8-7e73d9124d50
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fingerHighlights: false
+    handedness: false
+    hintText: false
+    holdSeconds: false
+    passConfidence: false
+    targetLetter: false
+    templatesJson: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - handedness: right
+      targetLetter: B
+      templatesJson: ""
+      fingerHighlights: !<reference.SceneObject[]>
+        []
+      hintText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      holdSeconds: !<float> 1.000000
+      passConfidence: 0.700000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input string handedness = "right"'
+    - '// @input string targetLetter = "B"'
+    - '// @input string templatesJson {"hint":"Paste shared/templates_draft.json"}'
+    - '// @input SceneObject[] fingerHighlights {"hint":"5 highlight objects, thumb → pinky, each with a RenderMeshVisual"}'
+    - // @input Component.Text hintText
+    - '// @input float holdSeconds = 1 {"hint":"Held this long at ≥ passConfidence counts as correct"}'
+    - // @input float passConfidence = 0.7
