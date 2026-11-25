@@ -1,0 +1,9 @@
+# server/ — RTX PC (Windows + NVIDIA CUDA). Python 3.11 (MediaPipe wheels lag behind new Pythons).
+numpy>=1.26,<2.3
+opencv-python>=4.9
+mediapipe>=0.10.14          # Apache 2.0 — Holistic landmarks (hands + face + pose)
+websockets>=13
+# GPU inference. onnxruntime-gpu provides CUDAExecutionProvider and TensorrtExecutionProvider.
+# The TensorRT provider also needs NVIDIA TensorRT installed (see server/README.md).
+onnxruntime-gpu>=1.20
+pytest>=8
