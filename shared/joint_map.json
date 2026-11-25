@@ -1,0 +1,33 @@
+{
+  "note": "SIK TrackedHand keypoint name -> MediaPipe Hand landmark index. Shared by ml/joints.py and lens/Scripts/HandPose.ts (both unit-tested against this file). Verify names against the SIK bundled with your Lens Studio 5.23+ project.",
+  "sik_to_mediapipe": {
+    "wrist": 0,
+    "thumbBaseJoint": 1,
+    "thumbKnuckle": 2,
+    "thumbMidJoint": 3,
+    "thumbTip": 4,
+    "indexKnuckle": 5,
+    "indexMidJoint": 6,
+    "indexUpperJoint": 7,
+    "indexTip": 8,
+    "middleKnuckle": 9,
+    "middleMidJoint": 10,
+    "middleUpperJoint": 11,
+    "middleTip": 12,
+    "ringKnuckle": 13,
+    "ringMidJoint": 14,
+    "ringUpperJoint": 15,
+    "ringTip": 16,
+    "pinkyKnuckle": 17,
+    "pinkyMidJoint": 18,
+    "pinkyUpperJoint": 19,
+    "pinkyTip": 20
+  },
+  "sik_dropped": [
+    "thumbToWrist",
+    "indexToWrist",
+    "middleToWrist",
+    "ringToWrist",
+    "pinkyToWrist"
+  ]
+}

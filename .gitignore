@@ -1,7 +1,27 @@
 data/
 *.onnx.tmp
 pycache/
+__pycache__/
+*.pyc
 .venv/
 .DS_Store
 lens//Cache/
 lens//Workspaces/
+lens/**/Cache/
+lens/**/Workspaces/
+# local secrets and machine-specific config
+.env
+server/config.local.json
+# training outputs (large / regenerable); small release models are tracked under models/release/
+runs/
+models/*.engine
+models/*.plan
+models/checkpoints/
+# node test build output
+lens/tests/.build/
+node_modules/
+# never commit captured video of other people
+*.mp4
+*.mov
+*.avi
+lens/package-lock.json

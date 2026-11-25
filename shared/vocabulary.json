@@ -1,0 +1,414 @@
+{
+  "version": "0.1.0",
+  "note": "Draft vocabulary. Every entry needs review by the paid, credited Deaf ASL advisor before public launch. popsign_v1_gloss is the matching PopSign v1.0 'game' sign folder name where one was found in the published sign list; 'Minemy' covers MINE/MY in PopSign and must be checked by the advisor.",
+  "coverage_statement": "Fingerspelling A-Z plus 25 listed signs. SignSpecs does not translate ASL in general.",
+  "entries": [
+    {
+      "id": "letter_a",
+      "gloss": "A",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_b",
+      "gloss": "B",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_c",
+      "gloss": "C",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_d",
+      "gloss": "D",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_e",
+      "gloss": "E",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_f",
+      "gloss": "F",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_g",
+      "gloss": "G",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_h",
+      "gloss": "H",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_i",
+      "gloss": "I",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_j",
+      "gloss": "J",
+      "kind": "letter",
+      "motion": true,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_k",
+      "gloss": "K",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_l",
+      "gloss": "L",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_m",
+      "gloss": "M",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_n",
+      "gloss": "N",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_o",
+      "gloss": "O",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_p",
+      "gloss": "P",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_q",
+      "gloss": "Q",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_r",
+      "gloss": "R",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_s",
+      "gloss": "S",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_t",
+      "gloss": "T",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_u",
+      "gloss": "U",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_v",
+      "gloss": "V",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_w",
+      "gloss": "W",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_x",
+      "gloss": "X",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_y",
+      "gloss": "Y",
+      "kind": "letter",
+      "motion": false,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "letter_z",
+      "gloss": "Z",
+      "kind": "letter",
+      "motion": true,
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_hello",
+      "gloss": "hello",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "Hello",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_thank_you",
+      "gloss": "thank you",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "Thankyou",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_please",
+      "gloss": "please",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "Please",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_sorry",
+      "gloss": "sorry",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_yes",
+      "gloss": "yes",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "Yes",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_no",
+      "gloss": "no",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "No",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_help",
+      "gloss": "help",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_bathroom",
+      "gloss": "bathroom",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_water",
+      "gloss": "water",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "Water",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_eat",
+      "gloss": "eat",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_name",
+      "gloss": "name",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_my",
+      "gloss": "my",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "Minemy",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_your",
+      "gloss": "your",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_again",
+      "gloss": "again",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_slower",
+      "gloss": "slower",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_understand",
+      "gloss": "understand",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_dont_understand",
+      "gloss": "don't understand",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_deaf",
+      "gloss": "deaf",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_hearing",
+      "gloss": "hearing",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_learn",
+      "gloss": "learn",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_sign",
+      "gloss": "sign",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_friend",
+      "gloss": "friend",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_good",
+      "gloss": "good",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_bad",
+      "gloss": "bad",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": "Bad",
+      "data_status": "popsign_v1_game_list",
+      "reviewed_by_advisor": false
+    },
+    {
+      "id": "sign_nice_to_meet_you",
+      "gloss": "nice to meet you",
+      "kind": "sign",
+      "motion": true,
+      "popsign_v1_gloss": null,
+      "data_status": "needs_source (NVIDIA Signs application or our own consenting-signer recordings)",
+      "reviewed_by_advisor": false
+    }
+  ]
+}
