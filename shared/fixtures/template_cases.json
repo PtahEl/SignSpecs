@@ -1,0 +1,441 @@
+{
+ "templates": "shared/templates_draft.json",
+ "tolerance": 1e-06,
+ "cases": [
+  {
+   "name": "shape0_view0",
+   "match": {
+    "letter": "B",
+    "distance": 0.41204857252228944,
+    "confidence": 0.1923970083305075,
+    "hints": [
+     "bend your thumb more"
+    ]
+   },
+   "vs_L": {
+    "distance": 2.911779442454021,
+    "hints": [
+     "bend your middle finger more",
+     "bend your ring finger more",
+     "bend your pinky finger more"
+    ]
+   }
+  },
+  {
+   "name": "shape0_view1",
+   "match": {
+    "letter": "B",
+    "distance": 0.7530123687312533,
+    "confidence": 0.049190760151234754,
+    "hints": [
+     "bend your thumb more",
+     "point your hand up"
+    ]
+   },
+   "vs_L": {
+    "distance": 3.230026595659793,
+    "hints": [
+     "bend your middle finger more",
+     "bend your ring finger more",
+     "bend your pinky finger more",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape0_view2",
+   "match": {
+    "letter": "B",
+    "distance": 0.7624063078317603,
+    "confidence": 0.04737667635862061,
+    "hints": [
+     "bend your thumb more",
+     "point your hand up"
+    ]
+   },
+   "vs_L": {
+    "distance": 3.26291523238806,
+    "hints": [
+     "bend your middle finger more",
+     "bend your ring finger more",
+     "bend your pinky finger more",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape1_view0",
+   "match": {
+    "letter": "Y",
+    "distance": 1.565788238718644,
+    "confidence": 0.0019052292148713267,
+    "hints": [
+     "straighten your thumb",
+     "straighten your pinky finger",
+     "bring your fingers together",
+     "point your hand up"
+    ]
+   },
+   "vs_L": {
+    "distance": 2.7377415596063637,
+    "hints": [
+     "straighten your thumb",
+     "straighten your index finger",
+     "bring your fingers together",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape1_view1",
+   "match": {
+    "letter": "A",
+    "distance": 0.7403983527706568,
+    "confidence": 0.05173641408393708,
+    "hints": [
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.6897562235053718,
+    "hints": [
+     "straighten your thumb",
+     "straighten your index finger",
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape1_view2",
+   "match": {
+    "letter": "A",
+    "distance": 0.6069676814524749,
+    "confidence": 0.0882244868505643,
+    "hints": [
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.5591916496128175,
+    "hints": [
+     "straighten your thumb",
+     "straighten your index finger",
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape2_view0",
+   "match": {
+    "letter": "L",
+    "distance": 0.4828960694530808,
+    "confidence": 0.144918425473468,
+    "hints": [
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 0.4828960694530808,
+    "hints": [
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape2_view1",
+   "match": {
+    "letter": "L",
+    "distance": 0.12975407667910022,
+    "confidence": 0.5951056615791758,
+    "hints": [
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 0.12975407667910022,
+    "hints": [
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape2_view2",
+   "match": {
+    "letter": "K",
+    "distance": 0.5519961665838395,
+    "confidence": 0.10992195485365022,
+    "hints": [
+     "bend your thumb more",
+     "straighten your middle finger"
+    ]
+   },
+   "vs_L": {
+    "distance": 0.6481966789670369,
+    "hints": [
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape3_view0",
+   "match": {
+    "letter": "H",
+    "distance": 0.3917614322315909,
+    "confidence": 0.20866071299576633,
+    "hints": [
+     "bend your thumb more",
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.7041832192283848,
+    "hints": [
+     "straighten your thumb",
+     "bend your middle finger more",
+     "bring your fingers together",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape3_view1",
+   "match": {
+    "letter": "K",
+    "distance": 0.45253596950877184,
+    "confidence": 0.1636305922608788,
+    "hints": [
+     "bend your middle finger more",
+     "point your hand up"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.8498275337445351,
+    "hints": [
+     "straighten your thumb",
+     "bend your middle finger more",
+     "bring your fingers together",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape3_view2",
+   "match": {
+    "letter": "H",
+    "distance": 0.370254700282711,
+    "confidence": 0.2274058889482779,
+    "hints": [
+     "bend your thumb more",
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.6826765199195863,
+    "hints": [
+     "straighten your thumb",
+     "bend your middle finger more",
+     "bring your fingers together",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape4_view0",
+   "match": {
+    "letter": "Y",
+    "distance": 0.7828139783741668,
+    "confidence": 0.043662925945157006,
+    "hints": [
+     "bend your index finger more",
+     "bend your middle finger more"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.2140652556211506,
+    "hints": [
+     "straighten your index finger",
+     "bend your middle finger more",
+     "bend your pinky finger more",
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape4_view1",
+   "match": {
+    "letter": "C",
+    "distance": 0.32381921723287244,
+    "confidence": 0.27382204101945484,
+    "hints": [
+     "straighten your ring finger",
+     "bend your pinky finger more"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.381022201379888,
+    "hints": [
+     "straighten your index finger",
+     "bend your middle finger more",
+     "bend your pinky finger more",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape4_view2",
+   "match": {
+    "letter": "C",
+    "distance": 0.4402216739967249,
+    "confidence": 0.17189237994614343,
+    "hints": [
+     "straighten your ring finger",
+     "bend your pinky finger more",
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 1.526637920626532,
+    "hints": [
+     "straighten your index finger",
+     "bend your middle finger more",
+     "bend your pinky finger more",
+     "bring your fingers together",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape5_view0",
+   "match": {
+    "letter": "Y",
+    "distance": 1.2458583605338072,
+    "confidence": 0.00685050133266819,
+    "hints": [
+     "bend your middle finger more",
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 4.024018920898148,
+    "hints": [
+     "straighten your index finger",
+     "bend your middle finger more",
+     "bend your pinky finger more",
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape5_view1",
+   "match": {
+    "letter": "Y",
+    "distance": 1.2507026936123817,
+    "confidence": 0.006719034741314915,
+    "hints": [
+     "bend your middle finger more",
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 4.035232322439856,
+    "hints": [
+     "straighten your index finger",
+     "bend your middle finger more",
+     "bend your pinky finger more",
+     "bring your fingers together"
+    ]
+   }
+  },
+  {
+   "name": "shape5_view2",
+   "match": {
+    "letter": "C",
+    "distance": 1.348224154242514,
+    "confidence": 0.00454877816625583,
+    "hints": [
+     "straighten your index finger",
+     "bend your middle finger more",
+     "straighten your ring finger",
+     "bend your pinky finger more",
+     "bring your fingers together"
+    ]
+   },
+   "vs_L": {
+    "distance": 3.6048880227657523,
+    "hints": [
+     "straighten your index finger",
+     "bend your middle finger more",
+     "bend your pinky finger more",
+     "bring your fingers together",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape6_view0",
+   "match": {
+    "letter": "B",
+    "distance": 0.5056686691139205,
+    "confidence": 0.13230112870976835,
+    "hints": [
+     "bend your thumb more",
+     "point your hand up"
+    ]
+   },
+   "vs_L": {
+    "distance": 3.19602442883671,
+    "hints": [
+     "straighten your thumb",
+     "bend your middle finger more",
+     "bend your ring finger more",
+     "bend your pinky finger more",
+     "point your hand up"
+    ]
+   }
+  },
+  {
+   "name": "shape6_view1",
+   "match": {
+    "letter": "B",
+    "distance": 0.17446328971936992,
+    "confidence": 0.49765253872444837,
+    "hints": [
+     "bend your thumb more"
+    ]
+   },
+   "vs_L": {
+    "distance": 2.966273469973453,
+    "hints": [
+     "straighten your thumb",
+     "bend your middle finger more",
+     "bend your ring finger more",
+     "bend your pinky finger more"
+    ]
+   }
+  },
+  {
+   "name": "shape6_view2",
+   "match": {
+    "letter": "B",
+    "distance": 0.1879600776029747,
+    "confidence": 0.4714980510572343,
+    "hints": [
+     "bend your thumb more"
+    ]
+   },
+   "vs_L": {
+    "distance": 3.005687642835569,
+    "hints": [
+     "straighten your thumb",
+     "bend your middle finger more",
+     "bend your ring finger more",
+     "bend your pinky finger more"
+    ]
+   }
+  },
+  {
+   "name": "degenerate_zero_palm",
+   "match": null
+  }
+ ]
+}

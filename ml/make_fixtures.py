@@ -15,6 +15,7 @@ from ml import normalize as N
 from ml import synthetic as S
 
 OUT = Path(__file__).resolve().parent.parent / "shared" / "fixtures" / "normalization_cases.json"
+TPL_OUT = OUT.parent / "template_cases.json"
 
 
 def build_cases(seed: int = 7) -> list[dict]:
@@ -49,11 +50,31 @@ def build_cases(seed: int = 7) -> list[dict]:
     return cases
 
 
+def build_template_cases(cases: list[dict]) -> list[dict]:
+    from ml import templates as T
+
+    tpls = T.load_templates()
+    out = []
+    for c in cases:
+        m = T.match(np.array(c["input"]), c["is_left"], tpls)
+        if m is None:
+            out.append({"name": c["name"], "match": None})
+            continue
+        s = T.score_against(np.array(c["input"]), c["is_left"], "L", tpls)
+        out.append({"name": c["name"], "match": {"letter": m.letter, "distance": m.distance, "confidence": m.confidence,
+                                                   "hints": [h.message for h in m.hints]},
+                    "vs_L": {"distance": s.distance, "hints": [h.message for h in s.hints]}})
+    return out
+
+
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc = {"normalization_version": N.NORMALIZATION_VERSION, "tolerance": 1e-5, "cases": build_cases()}
     OUT.write_text(json.dumps(doc, indent=1), encoding="utf-8")
     print(f"wrote {len(doc['cases'])} cases to {OUT.name}")
+    tdoc = {"templates": "shared/templates_draft.json", "tolerance": 1e-6, "cases": build_template_cases(doc["cases"])}
+    TPL_OUT.write_text(json.dumps(tdoc, indent=1), encoding="utf-8")
+    print(f"wrote {len(tdoc['cases'])} template cases to {TPL_OUT.name}")
 
 
 if __name__ == "__main__":
