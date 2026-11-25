@@ -1,0 +1,13 @@
+# ml/ — training and export. Python 3.11+.
+numpy>=1.26
+pandas>=2.1
+pyarrow>=15
+torch>=2.3
+onnx>=1.16
+onnxruntime>=1.18
+pytest>=8
+# for PopSign landmark extraction (same detector as the server)
+mediapipe>=0.10.14
+opencv-python>=4.9
+# optional: FSboard download (needs a Kaggle account + token; Landen's decision)
+# kaggle>=1.6

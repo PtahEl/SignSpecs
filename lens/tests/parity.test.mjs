@@ -34,6 +34,7 @@ test("normalizeFlat and angleFeatures match every fixture", () => {
     close(flat, c.expected, fixtures.tolerance, c.name);
     const q = N.normalizeHand(c.input, c.is_left);
     close(N.angleFeatures(q), c.expected_angles, fixtures.tolerance, c.name + " angles");
+    close(N.handAxes(c.input, c.is_left), c.expected_axes, fixtures.tolerance, c.name + " axes");
   }
 });
 

@@ -50,6 +50,18 @@ What normalization deliberately throws away: where the hand is relative to the b
 and the hand's absolute orientation. Signs that differ only in location or orientation (and ASL
 grammar on the face) need the extra pose/face features described under "Context features".
 
+## Orientation features (static-letter model only)
+
+Normalization removes the hand's orientation, but a few letters differ mainly by it (G vs Q,
+K vs P, H vs U). The static-letter model therefore also gets 6 orientation floats:
+
+* `hand_axes(points, is_left)` = `[y.x, y.y, y.z, z.x, z.y, z.z]` from step 4, expressed in the
+  input frame after step 1 (mirroring), before any rotation.
+* Convention for these 6 numbers: image axes (x right, y down, z away from the camera). Camera
+  frames (FSboard, PopSign, Translate mode on the server) already use it. Lens world space is
+  y-up/z-towards-viewer, so Teach mode negates y and z of world points before calling `handAxes`.
+* `static_features` = 63 normalized coords followed by these 6 = 69 floats.
+
 ## Per-finger angles (feedback features)
 
 Computed from the normalized points. Used by `TemplateMatcher` (model v0) and Guide Hands feedback.

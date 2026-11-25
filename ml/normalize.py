@@ -64,6 +64,44 @@ def normalize_hand(points: Sequence[Sequence[float]], is_left: bool) -> Optional
     return p @ rot.T
 
 
+def hand_axes(points: Sequence[Sequence[float]], is_left: bool) -> Optional[np.ndarray]:
+    """Orientation features (6 floats): the canonical y axis (wrist → middle MCP) and z axis
+    (palm normal) expressed in the INPUT frame (after left→right mirroring).
+
+    Normalization removes orientation on purpose, but some letters differ mainly by it
+    (G/Q, K/P, H/U). Input frame convention for these features: image axes (x right, y down,
+    z away from the camera). See docs/normalization.md "Orientation features".
+    """
+    p = np.asarray(points, dtype=np.float64).reshape(NUM_POINTS, 3).copy()
+    if not np.all(np.isfinite(p)):
+        return None
+    if is_left:
+        p[:, 0] = -p[:, 0]
+    p = p - p[WRIST]
+    ny = float(np.linalg.norm(p[MIDDLE_MCP]))
+    if ny < EPS:
+        return None
+    y = p[MIDDLE_MCP] / ny
+    a = p[INDEX_MCP] - p[PINKY_MCP]
+    x = a - np.dot(a, y) * y
+    nx = float(np.linalg.norm(x))
+    if nx < EPS:
+        return None
+    z = np.cross(x / nx, y)
+    return np.concatenate([y, z])
+
+
+def static_features(points, is_left: bool) -> Optional[np.ndarray]:
+    """Static-letter model input: 63 normalized coords + 6 orientation floats = 69 (float32)."""
+    q = normalize_hand(points, is_left)
+    if q is None:
+        return None
+    return np.concatenate([q.reshape(FEATURE_DIM), hand_axes(points, is_left)]).astype(np.float32)
+
+
+STATIC_DIM = FEATURE_DIM + 6
+
+
 def normalize_flat(points, is_left: bool) -> Optional[np.ndarray]:
     q = normalize_hand(points, is_left)
     return None if q is None else q.reshape(FEATURE_DIM).astype(np.float32)

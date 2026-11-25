@@ -44,6 +44,8 @@ def build_cases(seed: int = 7) -> list[dict]:
         q = N.normalize_hand(np.array(c["input"]), c["is_left"])
         c["expected"] = None if q is None else q.reshape(-1).tolist()
         c["expected_angles"] = None if q is None else N.angle_features(q).tolist()
+        ax = N.hand_axes(np.array(c["input"]), c["is_left"])
+        c["expected_axes"] = None if ax is None else ax.tolist()
     return cases
 
 

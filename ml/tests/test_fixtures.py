@@ -21,3 +21,4 @@ def test_fixtures_match_reference():
             continue
         np.testing.assert_allclose(q.reshape(-1), case["expected"], atol=tol, err_msg=case["name"])
         np.testing.assert_allclose(N.angle_features(q), case["expected_angles"], atol=tol, err_msg=case["name"])
+        np.testing.assert_allclose(N.hand_axes(np.array(case["input"]), case["is_left"]), case["expected_axes"], atol=tol)

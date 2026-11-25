@@ -74,6 +74,40 @@ export function normalizeHand(points: Vec3[], isLeft: boolean): Vec3[] | null {
   return p.map((q) => [dot(q, x), dot(q, y), dot(q, z)] as Vec3);
 }
 
+/**
+ * Orientation features (6 floats): canonical y axis and palm normal z, in the input frame
+ * after left→right mirroring. Convention: image axes (x right, y down, z away from camera).
+ * Lens world space is y-up, so negate y and z of world points before calling this
+ * (see docs/normalization.md "Orientation features").
+ */
+export function handAxes(points: Vec3[], isLeft: boolean): number[] | null {
+  if (points.length !== NUM_POINTS) return null;
+  const p: Vec3[] = [];
+  for (const q of points) {
+    if (!isFinite(q[0]) || !isFinite(q[1]) || !isFinite(q[2])) return null;
+    p.push([isLeft ? -q[0] : q[0], q[1], q[2]]);
+  }
+  const m = sub(p[MIDDLE_MCP], p[WRIST]);
+  const ny = norm(m);
+  if (ny < EPS) return null;
+  const y = scale(m, 1 / ny);
+  const a = sub(sub(p[INDEX_MCP], p[WRIST]), sub(p[PINKY_MCP], p[WRIST]));
+  let x = sub(a, scale(y, dot(a, y)));
+  const nx = norm(x);
+  if (nx < EPS) return null;
+  x = scale(x, 1 / nx);
+  const z = cross(x, y);
+  return [y[0], y[1], y[2], z[0], z[1], z[2]];
+}
+
+/** Static-letter model input: 63 normalized coords + 6 orientation floats. */
+export function staticFeatures(points: Vec3[], isLeft: boolean): number[] | null {
+  const f = normalizeFlat(points, isLeft);
+  const ax = handAxes(points, isLeft);
+  return f && ax ? f.concat(ax) : null;
+}
+export const STATIC_DIM = FEATURE_DIM + 6;
+
 /** Flattened 63-float feature vector (row-major), or null. */
 export function normalizeFlat(points: Vec3[], isLeft: boolean): number[] | null {
   const q = normalizeHand(points, isLeft);
