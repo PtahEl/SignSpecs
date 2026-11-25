@@ -22,7 +22,7 @@ export class TranslateClient extends BaseScriptComponent {
 
   @input
   @hint("ws://<RTX PC LAN address>:8765 — type it in the Inspector, never commit it")
-  serverUrl: string = "ws://192.168.0.10:8765";
+  serverUrl: string = "ws://PC_LAN_IP:8765";
 
   @input
   @hint("Same value as SIGNSPECS_SHARED_TOKEN in the server's .env")

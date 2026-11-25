@@ -17,7 +17,7 @@ Nothing has been downloaded yet. Fill in the exact version / date / checksum whe
 
 | Source | Where | Version | How we get it | Status |
 |---|---|---|---|---|
-| FSboard | Kaggle dataset `googleai/fsboard` (link from the paper, arXiv 2407.15806) | TBD at download | `python -m ml.download fsboard` (needs a Kaggle account + API token) | Not downloaded. Needs Landen's OK to create/use a Kaggle account and accept any Kaggle terms. Paper says CC BY 4.0, 147 Deaf signers, signer-disjoint splits (117/15/15). Its use terms ask to blur faces in publications and not to identify signers. |
+| FSboard | Kaggle dataset `googleai/fsboard` (link from the paper, arXiv 2407.15806) | TBD at download | `python -m ml.download fsboard` (needs a Kaggle account + API token) | Not downloaded. Needs the project owner's OK to create/use a Kaggle account and accept any Kaggle terms. Paper says CC BY 4.0, 147 Deaf signers, signer-disjoint splits (117/15/15). Its use terms ask to blur faces in publications and not to identify signers. |
 | PopSign ASL v1.0 | signdata.cc.gatech.edu/data/popsign_v1_0/ (per-sign .tar of videos) | v1.0 | `python -m ml.download popsign --all-vocab` | Not downloaded. Open access, CC BY 4.0, no account. Of our 25 signs, its "game" list has: hello, thank you, please, yes, no, water, bad, and MINE/MY ("Minemy"). The other 17 signs need another source. |
 | NVIDIA Signs | application | — | not scripted | TODO(license): apply for access; read the license before training. Needed for most of the 25 signs. |
 | ASL Citizen | Microsoft Research | — | not scripted | TODO(license): research/evaluation only; commercial use needs written permission. |

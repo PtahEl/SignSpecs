@@ -9,5 +9,5 @@ pytest>=8
 # for PopSign landmark extraction (same detector as the server)
 mediapipe>=0.10.14
 opencv-python>=4.9
-# optional: FSboard download (needs a Kaggle account + token; Landen's decision)
+# optional: FSboard download (needs a Kaggle account + token; the project owner's decision)
 # kaggle>=1.6

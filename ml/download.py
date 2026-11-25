@@ -7,7 +7,7 @@
 Only CC BY 4.0 sources are scripted here (FSboard, PopSign ASL v1.0). Record the exact version
 you downloaded in DATA_SOURCES.md.
 
-NOT scripted on purpose (each needs Landen's approval and a license acceptance first):
+NOT scripted on purpose (each needs the project owner's approval and a license acceptance first):
   TODO(license): ASL Citizen — Microsoft Research License, research/evaluation only.
   TODO(license): NVIDIA Signs — apply for access, then read and accept its license.
   TODO(license): Kaggle asl-signs / asl-fingerspelling competitions — competition rules.
@@ -89,7 +89,7 @@ def download_fsboard(dry_run: bool) -> None:
     cmd = ["kaggle", "datasets", "download", "-d", FSBOARD_KAGGLE_ID, "-p", str(dest), "--unzip"]
     print("FSboard is CC BY 4.0, hosted on Kaggle.")
     print("Kaggle needs an account and an API token (kaggle.json). Creating the account and")
-    print("accepting any Kaggle terms is Landen's call — this script does not do either.")
+    print("accepting any Kaggle terms is the project owner's call — this script does not do either.")
     print("Command:", " ".join(cmd))
     if dry_run:
         return

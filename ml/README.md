@@ -10,7 +10,7 @@ All data lives in the git-ignored `data/` folder; trained runs in `runs/`; expor
 pip install -r ml/requirements.txt
 python -m pytest ml/tests -q
 
-# 1. data (PopSign needs no account; FSboard needs Landen's OK for a Kaggle account first)
+# 1. data (PopSign needs no account; FSboard needs the project owner's OK for a Kaggle account first)
 python -m ml.download popsign --all-vocab --dry-run     # shows URLs and sizes
 python -m ml.download popsign --all-vocab
 python -m ml.download fsboard
