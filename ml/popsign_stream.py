@@ -32,7 +32,7 @@ MAX_SIDE = 960  # downscale before landmarks: faster, and normalization is scale
 
 def popsign_signer(name: str) -> str:
     """PopSign clips are named <participant>-<gloss>-<timestamp>-<n>.mp4."""
-    return name.split("-")[0]
+    return name.split("-")[0].replace("gtsignstudy", "")
 
 
 def clip_features(det, path: Path):
@@ -58,7 +58,7 @@ def clip_features(det, path: Path):
     return (np.stack(rows), np.array(valid)) if rows else (None, None)
 
 
-def run_one(sign: str, label: str, split: str, every: int, max_n: int, keep_demo: int, out: Path) -> str:
+def run_one(sign: str, label: str, split: str, every: int, max_n: int, keep_demo: int, out: Path, offset: int = 0) -> str:
     from ml.dataset import Sequence, write_shard
     from server.landmarks import HolisticExtractor
 
@@ -66,13 +66,23 @@ def run_one(sign: str, label: str, split: str, every: int, max_n: int, keep_demo
     url = f"{POPSIGN_BASE}/game/{split}/{sign}.tar"
     seqs, k, kept = [], 0, 0
     demo_dir = DATA / "demo" / "popsign" / split
-    with tempfile.TemporaryDirectory() as td, urllib.request.urlopen(url, timeout=120) as r:
-        with tarfile.open(fileobj=r, mode="r|") as tar:
+    with tempfile.TemporaryDirectory() as td:
+        # Download the tar first: slow per-clip processing on a live stream gets the connection reset.
+        local = Path(td) / "clips.tar"
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(url, timeout=120) as r, open(local, "wb") as fh:
+                    shutil.copyfileobj(r, fh, length=1 << 20)
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+        with tarfile.open(local, mode="r|") as tar:
             for m in tar:
                 if not m.isfile() or not m.name.endswith(".mp4"):
                     continue
                 k += 1
-                if (k - 1) % every:
+                if (k - 1) % every != offset:
                     continue
                 f = tar.extractfile(m)
                 tmp = Path(td) / Path(m.name).name
@@ -89,8 +99,8 @@ def run_one(sign: str, label: str, split: str, every: int, max_n: int, keep_demo
                 if len(seqs) >= max_n:
                     break
     if seqs:
-        write_shard(out / split / f"{label}.npz", seqs)
-    return f"{split}/{sign}: {len(seqs)} clips, {len({s.signer for s in seqs})} signers"
+        write_shard(out / split / (f"{label}.npz" if offset == 0 else f"{label}__o{offset}.npz"), seqs)
+    return f"{split}/{sign} (offset {offset}): {len(seqs)} clips, {len({s.signer for s in seqs})} signers"
 
 
 def main() -> None:
@@ -102,19 +112,23 @@ def main() -> None:
     ap.add_argument("--split", default="train")
     ap.add_argument("--every", type=int, default=5)
     ap.add_argument("--max", type=int, default=300)
+    ap.add_argument("--offsets", type=int, nargs="*", default=[0], help="extra passes: clip k is used when (k-1) %% every == offset")
     ap.add_argument("--max-other", type=int, default=80)
     ap.add_argument("--keep-demo", type=int, default=0)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path, default=DATA / "processed" / "popsign_v1_0")
     a = ap.parse_args()
     g2id = {e["popsign_v1_gloss"].lower(): e["id"] for e in SIGNS if e.get("popsign_v1_gloss")}
-    jobs = [(s, g2id.get(s, s), a.max, a.keep_demo) for s in (a.signs or list(g2id))]
-    jobs += [(s, "other", a.max_other, 0) for s in a.other]
+    jobs = [(s, g2id.get(s, s), a.max, a.keep_demo, o) for s in (a.signs or list(g2id)) for o in a.offsets]
+    jobs += [(s, "other", a.max_other, 0, o) for s in a.other for o in a.offsets]
     with ProcessPoolExecutor(a.workers) as ex:
-        futs = [ex.submit(run_one, s, lab if lab != "other" else "other", a.split, a.every, mx, kd,
-                          a.out if lab != "other" else a.out / "_other" / s) for s, lab, mx, kd in jobs]
+        futs = [ex.submit(run_one, s, lab, a.split, a.every, mx, kd if o == 0 else 0,
+                          a.out if lab != "other" else a.out / "_other" / s, o) for s, lab, mx, kd, o in jobs]
         for f in futs:
-            print(f.result(), flush=True)
+            try:
+                print(f.result(), flush=True)
+            except Exception as e:  # noqa: BLE001 — one failed tar should not lose the others
+                print(f"FAILED: {e!r}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,82 @@
+{
+  "overall": 0.8935361216730038,
+  "n": 526,
+  "per_class": {
+    "sign_bad": {
+      "n": 37,
+      "accuracy": 0.7027027027027027
+    },
+    "sign_hello": {
+      "n": 37,
+      "accuracy": 0.8108108108108109
+    },
+    "sign_my": {
+      "n": 36,
+      "accuracy": 0.7777777777777778
+    },
+    "sign_no": {
+      "n": 39,
+      "accuracy": 0.9743589743589743
+    },
+    "sign_please": {
+      "n": 39,
+      "accuracy": 0.9230769230769231
+    },
+    "sign_thank_you": {
+      "n": 39,
+      "accuracy": 0.9230769230769231
+    },
+    "sign_water": {
+      "n": 38,
+      "accuracy": 0.9473684210526315
+    },
+    "sign_yes": {
+      "n": 40,
+      "accuracy": 1.0
+    },
+    "other": {
+      "n": 221,
+      "accuracy": 0.9049773755656109
+    }
+  },
+  "at_0.5": {
+    "vocab_shown_correct": 0.8590163934426229,
+    "vocab_shown_wrong": 0.04262295081967213,
+    "other_shown_as_sign": 0.07692307692307693
+  },
+  "at_0.6": {
+    "vocab_shown_correct": 0.8426229508196721,
+    "vocab_shown_wrong": 0.022950819672131147,
+    "other_shown_as_sign": 0.05429864253393665
+  },
+  "at_0.7": {
+    "vocab_shown_correct": 0.8131147540983606,
+    "vocab_shown_wrong": 0.019672131147540985,
+    "other_shown_as_sign": 0.03619909502262444
+  },
+  "at_0.8": {
+    "vocab_shown_correct": 0.7704918032786885,
+    "vocab_shown_wrong": 0.009836065573770493,
+    "other_shown_as_sign": 0.027149321266968326
+  },
+  "task": "signs_segment",
+  "arch": "SignSegmentNet",
+  "classes": [
+    "sign_bad",
+    "sign_hello",
+    "sign_my",
+    "sign_no",
+    "sign_please",
+    "sign_thank_you",
+    "sign_water",
+    "sign_yes",
+    "other"
+  ],
+  "window": 32,
+  "in_dim": 132,
+  "val_acc": 0.9032257795333862,
+  "train_clips": 1953,
+  "test_clips": 526,
+  "test_signers": 8,
+  "source": "PopSign ASL v1.0 (CC BY 4.0), game split"
+}

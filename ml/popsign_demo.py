@@ -32,7 +32,7 @@ def fetch_clip(sign: str, participant: str, dest_dir: Path, split: str = "test")
     with urllib.request.urlopen(url, timeout=120) as r, tarfile.open(fileobj=r, mode="r|") as tar:
         for m in tar:
             name = Path(m.name).name
-            if m.isfile() and name.endswith(".mp4") and popsign_signer(name) == participant:
+            if m.isfile() and name.endswith(".mp4") and popsign_signer(name) == participant.replace("gtsignstudy", ""):
                 dest = dest_dir / f"{sign}.mp4"
                 with open(dest, "wb") as fh:
                     shutil.copyfileobj(tar.extractfile(m), fh)

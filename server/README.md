@@ -59,7 +59,8 @@ python -m server.capture_stream --send ws://127.0.0.1:8765   # 3. fake Specs cli
 ```powershell
 python -m server.video_file path\to\clip.mp4                 # → data\out\clip.subtitled.mp4, clip.srt, clip.events.json
 python -m server.video_file clip.mp4 --fps 12                 # process 12 frames/s, like the Specs stream
-python -m server.video_file clip.mp4 --no-letters             # signs only, fingerspelling off
+python -m server.video_file clip.mp4 --no-letters             # signs only (the default while letters are only draft templates)
+python -m server.video_file clip.mp4 --letters                # force fingerspelling letters on
 python -m server.capture_stream --send ws://127.0.0.1:8765 --video clip.mp4   # feed the live server a clip, as if it were the Specs
 ```
 

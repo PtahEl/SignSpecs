@@ -77,6 +77,9 @@ class TranslatePipeline:
             self.dec.discard_partial(self.seg_letters)  # letters guessed mid-sign were part of the sign
         use_letters = self.letters and sign is None
         events = self.dec.step(t, guess if use_letters else None, feats63, sign)
+        if self.rec.signs is not None:
+            # with a sign model, "not recognized" is decided per segment (below), not per held handshape
+            events = [e for e in events if e.type != "not_recognized"]
         if ended and sign is None and self.seg_letters == 0:
             events.append(self.dec.not_recognized(t, rejected_conf))
         self.seg_letters += sum(1 for e in events if e.type == "letter")

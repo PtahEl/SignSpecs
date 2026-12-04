@@ -22,12 +22,12 @@ sys.path.insert(0, str(ROOT))
 
 from ml import labels as L  # noqa: E402
 from ml import normalize as N  # noqa: E402
-from ml.models import FingerspellCTC, SignGRU, StaticLetterMLP  # noqa: E402
+from ml.models import FingerspellCTC, SignGRU, SignSegmentNet, StaticLetterMLP  # noqa: E402
 
 OPSET = 17
 
 
-def export(kind: str, ckpt: Path | None, out: Path, classes: list[str] | None = None, model=None) -> dict:
+def export(kind: str, ckpt: Path | None, out: Path, classes: list[str] | None = None, model=None, arch: str = "gru") -> dict:
     if kind == "static":
         model = model or StaticLetterMLP(in_dim=N.STATIC_DIM, num_classes=len(L.STATIC_LETTERS))
         dummy, dyn = torch.zeros(1, N.STATIC_DIM), None
@@ -39,9 +39,10 @@ def export(kind: str, ckpt: Path | None, out: Path, classes: list[str] | None = 
         meta = {"labels": ["<blank>"] + L.CTC_CHARS, "input": [1, "T", N.FEATURE_DIM], "output": "log_probs", "blank": 0}
     elif kind == "signs":
         classes = classes or L.SIGN_IDS
-        model = model or SignGRU(num_classes=len(classes))
+        model = model or (SignSegmentNet(num_classes=len(classes)) if arch == "segment" else SignGRU(num_classes=len(classes)))
         dummy, dyn = torch.zeros(1, 32, 132), None
-        meta = {"labels": classes, "input": [1, 32, 132], "output": "logits"}
+        meta = {"labels": classes, "input": [1, 32, 132], "output": "logits", "arch": arch,
+                "input_meaning": "one hands-up segment, time-resampled to 32 frames (ml/features.resample_segment)"}
     else:
         raise ValueError(kind)
     if ckpt is not None:
@@ -61,10 +62,11 @@ def main() -> None:
     ap.add_argument("kind", choices=["static", "fingerspell", "signs"])
     ap.add_argument("checkpoint", type=Path)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--arch", choices=["gru", "segment"], default="gru", help="signs only: SignGRU or SignSegmentNet")
     ap.add_argument("--classes-from", type=Path, default=None, help="report.json with a 'classes' list")
     a = ap.parse_args()
     classes = json.loads(a.classes_from.read_text())["classes"] if a.classes_from else None
-    print(export(a.kind, a.checkpoint, a.out, classes))
+    print(export(a.kind, a.checkpoint, a.out, classes, arch=a.arch))
 
 
 if __name__ == "__main__":

@@ -83,3 +83,32 @@ Development uses ws:// with Experimental APIs (not publishable). Publishing will
 Snap's Transparent Permission for camera plus internet.
 Next: run the server webcam test on the RTX PC, then wire the Translate scene and push the Lens to
 Specs for the first subtitle; get PopSign downloaded and decide on FSboard (Kaggle account) to train.
+
+---
+2026-12-04 — Video in, subtitles out: first trained sign model
+Goal: feed a recorded video of someone signing into the program and get subtitles back, close to a working build.
+Done:
+Video-file mode (`python -m server.video_file clip.mp4`): the live server pipeline run on a clip, writing a
+subtitled copy (subtitle above the signer, hand landmarks, last event with confidence), an .srt and an
+event log. `capture_stream --video` streams a clip to the live server as if it were the Specs.
+MediaPipe 1.x has removed the old `mp.solutions` API that server/landmarks.py used, so a fresh install on
+the PC would have failed. Ported to the Tasks Holistic Landmarker (frames padded to a square, which the
+Tasks graph needs for correct x/y on portrait video).
+Sign spotting rebuilt around segments: hands up → hands down (or 3 s), resample to 32 frames, classify
+once. An "other" class (12 non-vocabulary PopSign signs) and the 0.7 confidence rule give "not recognized"
+instead of a guess. Lessons applied from earlier sign-recognition work: finding where a sign starts
+and ends is the hard part of continuous signing, isolated-sign models need an explicit reject class, and
+accuracy only counts on signers the model has never seen.
+Trained the first sign model on PopSign ASL v1.0 (8 of our 25 signs are in it): 89.4% on 8 held-out
+participants (docs/accuracy.md). End to end, two held-out signers each signing a row of signs at the
+Specs' frame rate: 16 of 16 vocabulary signs right, the non-vocabulary sign rejected.
+Problems / fixes:
+"my" was confused with "please" (flat hand on chest): adding frame-to-frame motion inside the model
+fixed most of it (75% → 83% on the first check). "bad" and "thank you" had the least data: pulled 3×
+more clips. Draft letter templates added junk letters during signs: letters now default to off while
+only the draft templates exist ("letters": "on" in server/config.local.json brings them back).
+Long PopSign downloads were reset mid-stream: the tar is now downloaded first, then processed.
+Decisions: segment classification over sliding windows; train with dropped frames so 12 fps (Specs rate)
+works; demo videos join isolated clips with a short blank gap, which is easier than natural signing.
+Next: run the same clip on the RTX PC; test with a live signer through the Lens; get data for the other
+17 signs (NVIDIA Signs application) and train a real fingerspelling model (FSboard, needs Kaggle).

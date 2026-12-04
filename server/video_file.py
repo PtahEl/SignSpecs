@@ -72,6 +72,9 @@ def _draw(frame, lm, res, line: str, last: Optional[dict], t: float, status: str
     x, y = (int(anchor[0] * w), int(anchor[1] * h) - int(20 * s)) if anchor else (w // 2, int(110 * s))
     fs = 1.3 * s
     (tw, th), _ = cv2.getTextSize(text, font, fs, max(1, int(2.5 * s)))
+    while tw > w - 24 and " " in text:  # subtitle style: keep the newest words that fit
+        text = text.split(" ", 1)[1]
+        (tw, th), _ = cv2.getTextSize(text, font, fs, max(1, int(2.5 * s)))
     x0 = max(6, min(w - tw - 6, x - tw // 2))
     y0 = max(int(80 * s), y)
     cv2.rectangle(frame, (x0 - 10, y0 - th - 12), (x0 + tw + 10, y0 + 12), (20, 20, 20), -1)
@@ -96,7 +99,7 @@ def process_video(path: Path, out_dir: Path, fps: Optional[float], letters: Opti
 
     cfg = load_config()
     if letters is not None:
-        cfg.letters = letters
+        cfg.letters = "on" if letters else "off"
     pipe = (make_pipeline or build_pipeline_factory(cfg))()
     cap = cv2.VideoCapture(str(path))
     if not cap.isOpened():
@@ -192,7 +195,7 @@ def main() -> None:
     ap.add_argument("videos", nargs="+", type=Path)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--fps", type=float, default=None, help="frames per second to process (default: every frame)")
-    ap.add_argument("--letters", dest="letters", action="store_true", default=None, help="fingerspelling on")
+    ap.add_argument("--letters", dest="letters", action="store_true", default=None, help="fingerspelling on (default: auto)")
     ap.add_argument("--no-letters", dest="letters", action="store_false", help="signs only")
     ap.add_argument("--no-video", action="store_true", help="only write .srt and .events.json")
     a = ap.parse_args()
