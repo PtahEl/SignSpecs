@@ -27,7 +27,7 @@ class FakeExtractor:
     def __init__(self, hand):
         self.hand = hand
 
-    def process(self, frame):
+    def process(self, frame, timestamp_ms=None):
         face = np.array([[320.0, 100.0, 0.0], [330.0, 140.0, 0.0]])
         return Landmarks(right_hand=self.hand, face=face, width=640, height=480)
 

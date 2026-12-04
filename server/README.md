@@ -40,6 +40,10 @@ with them. Trained models replace them as soon as they are exported.
 6. Find the PC's LAN address with `ipconfig` (IPv4 Address of the Wi-Fi adapter). You type it into
    the Lens. Do not commit it anywhere.
 
+MediaPipe note: `mediapipe` 0.10.30+ / 1.x dropped the old `mp.solutions` API. `server/landmarks.py`
+uses the Tasks **Holistic Landmarker** and downloads its model (Apache 2.0, ~14 MB) into
+`models/mediapipe/` on first run.
+
 ## Run
 
 ```powershell
@@ -48,6 +52,33 @@ python -m pytest server\tests ml\tests -q     # should be all green
 python -m server.capture_stream               # 1. webcam test, no network, no glasses
 python -m server.ws_server                    # 2. the real server for the Specs
 python -m server.capture_stream --send ws://127.0.0.1:8765   # 3. fake Specs client from the webcam
+```
+
+## Video file mode (try it on a recorded clip)
+
+```powershell
+python -m server.video_file path\to\clip.mp4                 # → data\out\clip.subtitled.mp4, clip.srt, clip.events.json
+python -m server.video_file clip.mp4 --fps 12                 # process 12 frames/s, like the Specs stream
+python -m server.video_file clip.mp4 --no-letters             # signs only, fingerspelling off
+python -m server.capture_stream --send ws://127.0.0.1:8765 --video clip.mp4   # feed the live server a clip, as if it were the Specs
+```
+
+Same pipeline as the live server, with timestamps taken from the video. The subtitled copy shows
+the subtitle above the signer, the hand landmarks, the live letter guess and the last event with its
+confidence, so you can see why something was or was not recognized. The `.srt` opens in any
+video player next to the original clip.
+
+How signs are found in a stream: the server cuts the video into **segments** (hands raised →
+hands lowered, or 3 s max), resamples each segment to 32 frames, and classifies it once. A segment
+that matches nothing confidently (or matches the "other" class of non-vocabulary signs) gives
+"not recognized" instead of a guess. Letters guessed during a segment that turns out to be a sign
+are withdrawn.
+
+Demo clip from held-out PopSign participants (CC BY 4.0; data stays in the git-ignored data\ folder):
+
+```powershell
+python -m ml.popsign_demo --participant <test participant id> --signs hello minemy water please thankyou yes no bad
+python -m server.video_file data\demo\demo_sequence.mp4 --no-letters
 ```
 
 ## Test checklist (webcam, before the glasses)
@@ -82,7 +113,7 @@ python -m server.capture_stream --send ws://127.0.0.1:8765   # 3. fake Specs cli
 |---|---|---|
 | `static_letters.onnx` + `.json` | `python -m ml.export_onnx static …` | per-frame letters (else template v0) |
 | `fingerspell_ctc.onnx` + `.json` | `python -m ml.export_onnx fingerspell …` | re-spelling each word (J, Z, double letters) |
-| `signs.onnx` + `.json` | `python -m ml.export_onnx signs …` | the 25 everyday signs |
+| `signs.onnx` + `.json` | `python -m ml.train_segments` then `python -m ml.export_onnx signs runs/signs_seg/model.pt models/signs.onnx --classes-from runs/signs_seg/report.json` | signs (currently the 8 PopSign has, plus "other") |
 
 The server checks each model's `normalization_version` against `ml/normalize.py` and refuses a
 mismatch. With TensorRT installed, onnxruntime builds an engine on first use and caches it in

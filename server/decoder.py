@@ -96,6 +96,19 @@ class SubtitleDecoder:
         self._push_word(word)
         return self._ev("word", word, conf, "word", t, source)
 
+    def discard_partial(self, n: int) -> None:
+        """Drop the last n provisional letters (they turned out to be part of a sign)."""
+        n = min(n, len(self.partial))
+        if n:
+            del self.partial[-n:]
+            del self.partial_confs[-n:]
+            if not self.partial:
+                self.word_frames = []
+
+    def not_recognized(self, t: float, conf: float = 0.0) -> Event:
+        """A signing segment that matched nothing confidently: say so instead of guessing."""
+        return self._ev("not_recognized", NOT_RECOGNIZED, conf, "none", t, "sign_model")
+
     def step(self, t: float, guess: Optional[tuple[str, float]], feats63: Optional[np.ndarray] = None,
              sign: Optional[tuple[str, float]] = None) -> list[Event]:
         """One frame. guess = (letter, confidence) or None if no usable hand."""

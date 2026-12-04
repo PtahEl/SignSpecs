@@ -67,3 +67,29 @@ def sign_frame(left, right, pose) -> tuple[np.ndarray, bool]:
     out[126:129] = wrist_context(dom, pose, is_left)
     out[129:132] = wrist_context(other, pose, is_left)
     return out, d is not None
+
+
+# ---------- sign segments (shared by training and the server so both cut signs the same way) ----------
+
+SEGMENT_FRAMES = 32       # every segment is time-resampled to this many frames before the sign model
+ACTIVE_WRIST_Y = 2.6      # dominant wrist no lower than nose + this many shoulder widths = hands up
+
+
+def is_active(v: np.ndarray, ok: bool) -> bool:
+    """A frame is part of signing when a hand is tracked and it is raised (not resting in the lap).
+    v[127] is the dominant wrist's height below the nose in shoulder widths (0 when pose is missing)."""
+    return bool(ok) and float(v[127]) < ACTIVE_WRIST_Y
+
+
+def resample_segment(frames: np.ndarray, n: int = SEGMENT_FRAMES) -> np.ndarray:
+    """(T, D) → (n, D) by nearest-frame time resampling, so slow and fast signers look alike."""
+    idx = np.linspace(0, len(frames) - 1, n).round().astype(int)
+    return frames[idx]
+
+
+def active_span(feats: np.ndarray, valid: np.ndarray) -> np.ndarray | None:
+    """Frames of a training clip from the first to the last active frame (active frames only)."""
+    act = np.array([is_active(feats[i], valid[i]) for i in range(len(feats))])
+    if act.sum() == 0:
+        return None
+    return feats[act]

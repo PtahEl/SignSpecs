@@ -16,7 +16,8 @@ class Config:
     shared_token: str = ""  # empty = no token check (only for a trusted, private network)
     # recognition
     confidence_threshold: float = 0.6   # below this a held handshape shows "not recognized"
-    sign_threshold: float = 0.7
+    sign_threshold: float = 0.7         # a sign segment below this shows "not recognized"
+    letters: bool = True                # fingerspelling letters on (template v0 until a letter model is trained)
     letter_hold_s: float = 0.25         # a letter must be held this long to count
     word_pause_s: float = 0.8           # this long with no confident letter ends the word
     max_line_words: int = 8

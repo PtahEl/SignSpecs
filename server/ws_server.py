@@ -179,7 +179,8 @@ def build_pipeline_factory(cfg: Config):
     def make():
         dec = SubtitleDecoder(cfg.confidence_threshold, cfg.letter_hold_s, cfg.word_pause_s, cfg.max_line_words,
                               respell=rec.spell if rec.ctc else None)
-        return TranslatePipeline(HolisticExtractor(swap_hands=cfg.swap_hands), rec, dec)
+        return TranslatePipeline(HolisticExtractor(swap_hands=cfg.swap_hands), rec, dec,
+                                 sign_threshold=cfg.sign_threshold, letters=cfg.letters)
 
     return make
 

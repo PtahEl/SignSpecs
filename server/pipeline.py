@@ -4,7 +4,6 @@ Privacy: a frame lives only inside `process_frame`. It is never written, logged 
 """
 from __future__ import annotations
 
-from collections import deque
 from dataclasses import dataclass
 from typing import Optional, Protocol
 
@@ -16,14 +15,15 @@ from server.classify import Recognizer
 from server.decoder import Event, SubtitleDecoder
 from server.landmarks import Landmarks
 
-SIGN_WINDOW = 32
-SIGN_EVERY = 4            # run the sign model every N frames
-SIGN_MOTION_MIN = 0.02    # mean wrist movement per frame (shoulder widths) that suggests a sign
-SIGN_COOLDOWN_S = 1.0
+SIGN_WINDOW = F.SEGMENT_FRAMES
+SEG_END_GAP_S = 0.30      # hands down/away this long ends a sign segment
+SEG_MAX_S = 3.0           # a segment longer than this is classified and restarted
+SEG_MIN_FRAMES = 6        # shorter segments are ignored (a hand passing through)
+resample_segment = F.resample_segment
 
 
 class Extractor(Protocol):
-    def process(self, frame_bgr: np.ndarray) -> Landmarks: ...
+    def process(self, frame_bgr: np.ndarray, timestamp_ms: Optional[int] = None) -> Landmarks: ...
 
 
 @dataclass
@@ -41,21 +41,27 @@ class FrameResult:
 
 
 class TranslatePipeline:
-    def __init__(self, extractor: Optional[Extractor], recognizer: Recognizer, decoder: SubtitleDecoder):
+    def __init__(self, extractor: Optional[Extractor], recognizer: Recognizer, decoder: SubtitleDecoder,
+                 sign_threshold: float = 0.7, letters: bool = True):
         self.extractor = extractor
+        self.sign_thr = sign_threshold
+        self.letters = letters
         self.rec = recognizer
         self.dec = decoder
-        self.sign_buf: deque = deque(maxlen=SIGN_WINDOW)
+        self.seg: list[np.ndarray] = []
+        self.seg_start = self.seg_last = 0.0
+        self.seg_letters = 0
         self.n = 0
-        self.last_sign_t = -1e9
+        self.last_sign: Optional[tuple[str, float]] = None
 
     def reset(self) -> None:
         self.dec.reset()
-        self.sign_buf.clear()
+        self.seg = []
+        self.seg_letters = 0
 
     def process_frame(self, frame_bgr: np.ndarray, t: float) -> FrameResult:
         assert self.extractor is not None
-        lm = self.extractor.process(frame_bgr)
+        lm = self.extractor.process(frame_bgr, int(t * 1000))
         return self.process_landmarks(lm, t)
 
     def process_landmarks(self, lm: Landmarks, t: float) -> FrameResult:
@@ -66,8 +72,16 @@ class TranslatePipeline:
             feats63 = N.normalize_flat(hand, is_left)
             g = self.rec.letter(hand, is_left)
             guess = None if g is None else (g.letter, g.confidence)
-        sign = self._maybe_sign(lm, t)
-        events = self.dec.step(t, guess, feats63, sign)
+        sign, ended, rejected_conf = self._segment_step(lm, t)
+        if sign is not None and self.seg_letters:
+            self.dec.discard_partial(self.seg_letters)  # letters guessed mid-sign were part of the sign
+        use_letters = self.letters and sign is None
+        events = self.dec.step(t, guess if use_letters else None, feats63, sign)
+        if ended and sign is None and self.seg_letters == 0:
+            events.append(self.dec.not_recognized(t, rejected_conf))
+        self.seg_letters += sum(1 for e in events if e.type == "letter")
+        if ended or not self.seg:
+            self.seg_letters = 0
         return FrameResult(events, hand is not None, None if hand is None else ("left" if is_left else "right"),
                            lm.signer_head_anchor(), guess)
 
@@ -76,20 +90,33 @@ class TranslatePipeline:
         lm = Landmarks(left_hand=points if is_left else None, right_hand=None if is_left else points)
         return self.process_landmarks(lm, t)
 
-    def _maybe_sign(self, lm: Landmarks, t: float) -> Optional[tuple[str, float]]:
+    def _segment_step(self, lm: Landmarks, t: float) -> tuple[Optional[tuple[str, float]], bool, float]:
+        """Hand-activity segmentation: a segment runs from hands up to hands down (or SEG_MAX_S).
+
+        When a segment ends, the whole segment is time-resampled and classified once.
+        Returns (sign or None, whether a real segment just ended, best rejected confidence).
+        Lesson from earlier ASL recognisers: classify whole segments rather than every sliding window,
+        and keep an "other" class so movement that is not a known sign is rejected instead of guessed.
+        """
         if self.rec.signs is None:
-            return None
-        v, _ = F.sign_frame(lm.left_hand, lm.right_hand, lm.pose)
-        self.sign_buf.append(v)
-        if len(self.sign_buf) < SIGN_WINDOW or self.n % SIGN_EVERY or t - self.last_sign_t < SIGN_COOLDOWN_S:
-            return None
-        w = np.stack(self.sign_buf)
-        motion = float(np.mean(np.linalg.norm(np.diff(w[:, 126:129], axis=0), axis=1)))
-        if motion < SIGN_MOTION_MIN:
-            return None
-        r = self.rec.sign(w)
-        if r is not None and r[1] >= self.dec.thr:
-            self.last_sign_t = t
-            self.sign_buf.clear()
-            return r
-        return None
+            return None, False, 0.0
+        v, ok = F.sign_frame(lm.left_hand, lm.right_hand, lm.pose)
+        active = F.is_active(v, ok)
+        if active:
+            if not self.seg:
+                self.seg_start = t
+            self.seg.append(v)
+            self.seg_last = t
+        if not self.seg or (t - self.seg_last < SEG_END_GAP_S and t - self.seg_start < SEG_MAX_S):
+            return None, False, 0.0
+        seg, self.seg = np.stack(self.seg), []
+        if len(seg) < SEG_MIN_FRAMES:
+            return None, False, 0.0
+        r = self.rec.sign(resample_segment(seg))
+        if r is None:
+            return None, True, 0.0
+        label, conf = r
+        if label == "other" or conf < self.sign_thr:
+            return None, True, (0.0 if label == "other" else conf)
+        self.last_sign = r
+        return (self.rec.display(label), conf), True, 0.0

@@ -46,31 +46,100 @@ def _to_array(lm_list, w: int, h: int) -> Optional[np.ndarray]:
     return np.array([[p.x * w, p.y * h, p.z * w] for p in lm_list.landmark], dtype=np.float64)
 
 
+HOLISTIC_TASK_URL = ("https://storage.googleapis.com/mediapipe-models/holistic_landmarker/"
+                     "holistic_landmarker/float16/latest/holistic_landmarker.task")
+HOLISTIC_TASK_PATH = Path(__file__).resolve().parent.parent / "models" / "mediapipe" / "holistic_landmarker.task"
+
+
+def ensure_holistic_model(path: Path = HOLISTIC_TASK_PATH) -> Path:
+    """Download Google's Holistic Landmarker model (Apache 2.0) once into models/mediapipe/."""
+    if not path.exists():
+        import urllib.request
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".part")
+        urllib.request.urlretrieve(HOLISTIC_TASK_URL, tmp)
+        tmp.replace(path)
+    return path
+
+
+def _pts(lms, w: int, h: int, px: int = 0, py: int = 0) -> Optional[np.ndarray]:
+    if not lms:
+        return None
+    return np.array([[p.x * w - px, p.y * h - py, p.z * w] for p in lms], dtype=np.float64)
+
+
 class HolisticExtractor:
-    def __init__(self, static_image_mode: bool = False, model_complexity: int = 1, swap_hands: bool = False):
+    """MediaPipe Holistic. Uses the Tasks API (mediapipe >= 0.10.14, the only API in 1.x) and falls back
+    to the legacy `mp.solutions.holistic` where only that exists.
+
+    `process()` treats consecutive calls as one video stream (tracking on). Call `reset()` between clips.
+    """
+
+    def __init__(self, static_image_mode: bool = False, model_complexity: int = 1, swap_hands: bool = False,
+                 model_path: Optional[Path] = None):
         import mediapipe as mp  # imported lazily so tests run without mediapipe
 
         self._mp = mp
-        self._kw = dict(static_image_mode=static_image_mode, model_complexity=model_complexity,
-                        refine_face_landmarks=False, min_detection_confidence=0.5, min_tracking_confidence=0.5)
         self.swap_hands = swap_hands
-        self._h = mp.solutions.holistic.Holistic(**self._kw)
+        self.static_image_mode = static_image_mode
+        self._legacy = not hasattr(mp, "tasks") or not hasattr(mp.tasks.vision, "HolisticLandmarker")
+        if self._legacy:
+            self._kw = dict(static_image_mode=static_image_mode, model_complexity=model_complexity,
+                            refine_face_landmarks=False, min_detection_confidence=0.5, min_tracking_confidence=0.5)
+        else:
+            self._model_path = ensure_holistic_model(model_path or HOLISTIC_TASK_PATH)
+        self._h = self._make()
+        self._ts = 0
 
-    def process(self, frame_bgr: np.ndarray) -> Landmarks:
+    def _make(self):
+        mp = self._mp
+        if self._legacy:
+            return mp.solutions.holistic.Holistic(**self._kw)
+        v = mp.tasks.vision
+        mode = v.RunningMode.IMAGE if self.static_image_mode else v.RunningMode.VIDEO
+        opts = v.HolisticLandmarkerOptions(
+            base_options=mp.tasks.BaseOptions(model_asset_path=str(self._model_path)), running_mode=mode,
+            min_face_detection_confidence=0.5, min_pose_detection_confidence=0.5, min_hand_landmarks_confidence=0.5)
+        return v.HolisticLandmarker.create_from_options(opts)
+
+    def process(self, frame_bgr: np.ndarray, timestamp_ms: Optional[int] = None) -> Landmarks:
         import cv2
 
         h, w = frame_bgr.shape[:2]
-        res = self._h.process(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
-        left = _to_array(res.left_hand_landmarks, w, h)
-        right = _to_array(res.right_hand_landmarks, w, h)
+        rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+        if self._legacy:
+            res = self._h.process(rgb)
+            left = _to_array(res.left_hand_landmarks, w, h)
+            right = _to_array(res.right_hand_landmarks, w, h)
+            pose = _to_array(res.pose_landmarks, w, h)
+            face = _to_array(res.face_landmarks, w, h)
+        else:
+            # The Tasks graph assumes a square ROI when it projects landmarks back; pad to a square so
+            # x/y stay correct on portrait/landscape frames, then undo the padding below.
+            side = max(h, w)
+            px, py = (side - w) // 2, (side - h) // 2
+            if px or py:
+                rgb = cv2.copyMakeBorder(rgb, py, side - h - py, px, side - w - px, cv2.BORDER_CONSTANT, value=0)
+            img = self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb))
+            if self.static_image_mode:
+                res = self._h.detect(img)
+            else:
+                # VIDEO mode needs strictly increasing timestamps
+                ts = int(timestamp_ms) if timestamp_ms is not None else self._ts + 33
+                self._ts = ts = max(ts, self._ts + 1)
+                res = self._h.detect_for_video(img, ts)
+            left, right, pose, face = (_pts(x, side, side, px, py) for x in (
+                res.left_hand_landmarks, res.right_hand_landmarks, res.pose_landmarks, res.face_landmarks))
         if self.swap_hands:
             left, right = right, left
-        return Landmarks(left, right, _to_array(res.pose_landmarks, w, h), _to_array(res.face_landmarks, w, h), w, h)
+        return Landmarks(left, right, pose, face, w, h)
 
     def reset(self) -> None:
         """Forget tracking state (call between unrelated clips)."""
         self._h.close()
-        self._h = self._mp.solutions.holistic.Holistic(**self._kw)
+        self._h = self._make()
+        self._ts = 0
 
 
 def decode_jpeg(data: bytes) -> Optional[np.ndarray]:
