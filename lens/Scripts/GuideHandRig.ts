@@ -1,0 +1,101 @@
+/**
+ * Teaching mode: poses the 3D guide hand (WebXR "generic-hand" right.glb, MIT, see
+ * lens/SignSpecs/Assets/Models/GuideHand/LICENSE.md) into a letter's target handshape.
+ *
+ * The model's 25 joints are flat siblings (children of one Armature node), so all the math runs in
+ * that parent's local space and the hand can move or scale freely. The joints are named like the WebXR / OpenXR hand joints
+ * ("index-finger-phalanx-proximal", ...), and each joint gets a position AND rotation.
+ * For each finger we bend every joint about one axis (finger direction × palm normal) by
+ * curl × a per-joint angle, and walk the rest-pose bone segments forward (simple FK).
+ * The same math produced the preview video (SignSpecs-teaching/teaching-mode-preview-3d-hand.mp4).
+ *
+ * Curls come from shared/templates_draft.json (draft, NOT advisor-reviewed): 0 straight .. 1 bent,
+ * order thumb, index, middle, ring, pinky.
+ */
+
+const FINGERS = ["thumb", "index-finger", "middle-finger", "ring-finger", "pinky-finger"];
+const CHAINS: { [f: string]: string[] } = {
+  thumb: ["thumb-metacarpal", "thumb-phalanx-proximal", "thumb-phalanx-distal", "thumb-tip"],
+};
+for (const f of FINGERS.slice(1)) {
+  CHAINS[f] = [f + "-phalanx-proximal", f + "-phalanx-intermediate", f + "-phalanx-distal", f + "-tip"];
+}
+const THUMB_ANGLES = [0.9, 0.5, 0.5]; // radians at curl = 1, per joint
+const FINGER_ANGLES = [1.45, 1.6, 1.1];
+
+interface Rest {
+  obj: SceneObject;
+  pos: vec3;
+  rot: quat;
+}
+
+@component
+export class GuideHandRig extends BaseScriptComponent {
+  @input @hint("Root of the imported right.glb (the joints are found by name under it)") handRoot: SceneObject;
+  @input @hint("RenderMeshVisual of the hand mesh, for the glow colour") @allowUndefined handMesh: RenderMeshVisual;
+  @input @hint("Paste shared/templates_draft.json") templatesJson: string = "";
+  @input guideColor: vec4 = new vec4(0.5, 0.84, 1, 0.7);
+
+  private rest: { [name: string]: Rest } = {};
+  private letters: { [k: string]: { curls: number[] } } = {};
+
+  onAwake(): void {
+    if (this.templatesJson) this.letters = JSON.parse(this.templatesJson).letters || {};
+    this.collect(this.handRoot);
+    if (this.handMesh && this.handMesh.mainPass) this.handMesh.mainPass.baseColor = this.guideColor;
+  }
+
+  /** Show the target handshape for a letter (no-op for letters without a template, e.g. J, Z). */
+  showLetter(letter: string): boolean {
+    const t = this.letters[letter];
+    if (!t) return false;
+    this.pose(t.curls);
+    return true;
+  }
+
+  setVisible(on: boolean): void {
+    if (this.handRoot) this.handRoot.enabled = on;
+  }
+
+  pose(curls: number[]): void {
+    const r = this.rest;
+    if (!r["wrist"]) return;
+    // reset to rest pose
+    for (const n in r) {
+      const t = r[n].obj.getTransform();
+      t.setLocalPosition(r[n].pos);
+      t.setLocalRotation(r[n].rot);
+    }
+    const wrist = r["wrist"].pos;
+    const im = r["index-finger-phalanx-proximal"].pos;
+    const pm = r["pinky-finger-phalanx-proximal"].pos;
+    const normal = im.sub(wrist).cross(pm.sub(wrist)).normalize();
+
+    for (let i = 0; i < 5; i++) {
+      const chain = CHAINS[FINGERS[i]];
+      if (!chain.every((n) => r[n])) continue;
+      const angles = i === 0 ? THUMB_ANGLES : FINGER_ANGLES;
+      const dir = r[chain[1]].pos.sub(r[chain[0]].pos).normalize();
+      const axis = dir.cross(normal).normalize();
+      let cum = 0;
+      let pos = r[chain[0]].pos;
+      let prev: quat = quat.quatIdentity();
+      for (let j = 0; j < chain.length; j++) {
+        if (j < angles.length) cum += angles[j] * curls[i];
+        const q = quat.angleAxis(cum, axis);
+        if (j > 0) pos = pos.add(prev.multiplyVec3(r[chain[j]].pos.sub(r[chain[j - 1]].pos)));
+        const t = r[chain[j]].obj.getTransform();
+        t.setLocalPosition(pos);
+        t.setLocalRotation(q.multiply(r[chain[j]].rot));
+        prev = q;
+      }
+    }
+  }
+
+  private collect(o: SceneObject): void {
+    if (!o) return;
+    const t = o.getTransform();
+    this.rest[o.name] = { obj: o, pos: t.getLocalPosition(), rot: t.getLocalRotation() };
+    for (let i = 0; i < o.getChildrenCount(); i++) this.collect(o.getChild(i));
+  }
+}

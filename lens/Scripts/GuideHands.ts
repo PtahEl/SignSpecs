@@ -24,6 +24,10 @@ export class GuideHands extends BaseScriptComponent {
   @input passConfidence: number = 0.7;
 
   public onCorrect: (letter: string) => void = () => {};
+  /** Scores only while active (Teaching mode on and a letter is being practised). */
+  public active = false;
+  /** 0..1 while the right shape is held; 1 = counted as correct. */
+  public holdProgress = 0;
 
   private matcher: TemplateMatcher | null = null;
   private goodSince = -1;
@@ -38,10 +42,11 @@ export class GuideHands extends BaseScriptComponent {
   setTarget(letter: string): void {
     this.targetLetter = letter;
     this.goodSince = -1;
+    this.holdProgress = 0;
   }
 
   private tick(): void {
-    if (!this.matcher) return;
+    if (!this.matcher || !this.active) return;
     const hand: any = IK.HandInputData.getHand(this.handedness as any);
     if (!hand || !hand.isTracked()) {
       if (this.hintText) this.hintText.text = "Show your " + this.handedness + " hand";
@@ -54,11 +59,15 @@ export class GuideHands extends BaseScriptComponent {
     this.show(m);
     if (m.confidence >= this.passConfidence) {
       if (this.goodSince < 0) this.goodSince = getTime();
+      this.holdProgress = Math.min(1, (getTime() - this.goodSince) / this.holdSeconds);
       if (getTime() - this.goodSince >= this.holdSeconds) {
         this.goodSince = -1;
         this.onCorrect(this.targetLetter);
       }
-    } else this.goodSince = -1;
+    } else {
+      this.goodSince = -1;
+      this.holdProgress = 0;
+    }
   }
 
   private show(m: Match): void {
@@ -71,7 +80,7 @@ export class GuideHands extends BaseScriptComponent {
       }
     }
     if (this.hintText) {
-      this.hintText.text = m.hints.length ? m.hints[0].message : this.targetLetter + " ✓ hold it";
+      this.hintText.text = m.hints.length ? m.hints[0].message : this.targetLetter + " ✓ hold it " + "●".repeat(Math.round(this.holdProgress * 5)) + "○".repeat(5 - Math.round(this.holdProgress * 5));
     }
   }
 }
