@@ -16,10 +16,10 @@ import { TranslateIndicator } from "./TranslateIndicator";
 
 @component
 export class TranslateMode extends BaseScriptComponent {
-  @input client: TranslateClient;
-  @input camera: CameraStreamer;
-  @input overlay: SubtitleOverlay;
-  @input indicator: TranslateIndicator;
+  @input @allowUndefined client: TranslateClient;
+  @input @allowUndefined camera: CameraStreamer;
+  @input @allowUndefined overlay: SubtitleOverlay;
+  @input @allowUndefined indicator: TranslateIndicator;
   @input @allowUndefined speakAloud: SpeakAloud;
 
   @input
@@ -32,12 +32,16 @@ export class TranslateMode extends BaseScriptComponent {
   statusText: Text;
 
   private active = false;
+  private ready = false;
 
   onAwake(): void {
-    this.createEvent("OnStartEvent").bind(() => this.init());
+    this.createEvent("OnStartEvent").bind(() => this.setup());
   }
 
-  private init(): void {
+  /** Wire the parts together. Call after setting inputs from code (SignSpecsApp). */
+  setup(): void {
+    if (this.ready || !this.client || !this.camera || !this.overlay || !this.indicator) return;
+    this.ready = true;
     this.client.onEvent = (e) => this.overlay.handleEvent(e);
     this.client.onFrame = (f) => this.overlay.handleFrame(f);
     this.client.onStatus = (s) => this.status("server: " + s);
@@ -61,7 +65,16 @@ export class TranslateMode extends BaseScriptComponent {
     this.client.resetLine();
   }
 
+  isActive(): boolean {
+    return this.active;
+  }
+
   setActive(on: boolean): void {
+    this.setup();
+    if (!this.ready) {
+      print("[SignSpecs] Live mode is missing parts (client, camera, overlay or indicator)");
+      return;
+    }
     this.active = on;
     // indicator first, so the camera never runs without it
     this.indicator.setActive(on);
