@@ -12,14 +12,15 @@ import { IK } from "InteractionKit.lspkg/IK";
 import { sikToLandmarks } from "./HandPose";
 import { FINGER_NAMES, Vec3 } from "./Normalize";
 import { Match, TemplateMatcher, worldToImageAxes } from "./TemplateMatcher";
+import { LETTER_TEMPLATES } from "./Templates";
 
 @component
 export class GuideHands extends BaseScriptComponent {
   @input handedness: string = "right";
   @input targetLetter: string = "B";
-  @input @hint("Paste shared/templates_draft.json") templatesJson: string = "";
-  @input @hint("5 highlight objects, thumb → pinky, each with a RenderMeshVisual") fingerHighlights: SceneObject[];
-  @input hintText: Text;
+  @input @hint("Optional: paste a templates JSON to override the built-in draft templates") templatesJson: string = "";
+  @input @allowUndefined @hint("5 highlight objects, thumb → pinky, each with a RenderMeshVisual") fingerHighlights: SceneObject[];
+  @input @allowUndefined hintText: Text;
   @input @hint("Held this long at ≥ passConfidence counts as correct") holdSeconds: number = 1.0;
   @input passConfidence: number = 0.7;
 
@@ -37,7 +38,6 @@ export class GuideHands extends BaseScriptComponent {
   private red = new vec4(1, 0.35, 0.3, 1);
 
   onAwake(): void {
-    if (this.templatesJson) this.matcher = new TemplateMatcher(JSON.parse(this.templatesJson).letters);
     this.createEvent("UpdateEvent").bind(() => this.tick());
   }
 
@@ -48,7 +48,8 @@ export class GuideHands extends BaseScriptComponent {
   }
 
   private tick(): void {
-    if (!this.matcher || !this.active) return;
+    if (!this.active) return;
+    if (!this.matcher) this.matcher = new TemplateMatcher(this.templatesJson ? JSON.parse(this.templatesJson).letters : LETTER_TEMPLATES);
     const hand: any = IK.HandInputData.getHand(this.handedness as any);
     if (!hand || !hand.isTracked()) {
       if (this.hintText) this.hintText.text = "Show your " + this.handedness + " hand";

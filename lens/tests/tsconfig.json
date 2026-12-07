@@ -12,6 +12,7 @@
     "../Scripts/Normalize.ts",
     "../Scripts/HandPose.ts",
     "../Scripts/TemplateMatcher.ts",
-    "../Scripts/SubtitleModel.ts"
+    "../Scripts/SubtitleModel.ts",
+    "../Scripts/Curriculum.ts"
   ]
 }

@@ -13,6 +13,8 @@
  * order thumb, index, middle, ring, pinky.
  */
 
+import { LETTER_TEMPLATES } from "./Templates";
+
 const FINGERS = ["thumb", "index-finger", "middle-finger", "ring-finger", "pinky-finger"];
 const CHAINS: { [f: string]: string[] } = {
   thumb: ["thumb-metacarpal", "thumb-phalanx-proximal", "thumb-phalanx-distal", "thumb-tip"],
@@ -31,9 +33,9 @@ interface Rest {
 
 @component
 export class GuideHandRig extends BaseScriptComponent {
-  @input @hint("Root of the imported right.glb (the joints are found by name under it)") handRoot: SceneObject;
+  @input @allowUndefined @hint("Root of the imported right.glb (the joints are found by name under it)") handRoot: SceneObject;
   @input @hint("RenderMeshVisual of the hand mesh, for the glow colour") @allowUndefined handMesh: RenderMeshVisual;
-  @input @hint("Paste shared/templates_draft.json") templatesJson: string = "";
+  @input @hint("Optional: paste a templates JSON to override the built-in draft templates") templatesJson: string = "";
   @input @widget(new ColorWidget()) @hint("Iridescent purple: shimmers between these two") guideColorA: vec4 = new vec4(0.42, 0.2, 1.0, 0.92);
   @input @widget(new ColorWidget()) guideColorB: vec4 = new vec4(0.62, 0.22, 0.95, 0.92);
   @input @hint("Shimmer cycles per second (0 = solid colour)") shimmerSpeed: number = 0.35;
@@ -42,8 +44,6 @@ export class GuideHandRig extends BaseScriptComponent {
   private letters: { [k: string]: { curls: number[] } } = {};
 
   onAwake(): void {
-    if (this.templatesJson) this.letters = JSON.parse(this.templatesJson).letters || {};
-    this.collect(this.handRoot);
     this.createEvent("UpdateEvent").bind(() => this.shimmer());
   }
 
@@ -57,7 +57,20 @@ export class GuideHandRig extends BaseScriptComponent {
   }
 
   /** Show the target handshape for a letter (no-op for letters without a template, e.g. J, Z). */
+  /** Set the hand (and mesh) after creation, e.g. from SignSpecsApp. */
+  setHand(root: SceneObject, mesh: RenderMeshVisual | null): void {
+    this.handRoot = root;
+    if (mesh) this.handMesh = mesh;
+    this.rest = {};
+  }
+
+  private ensure(): void {
+    if (Object.keys(this.letters).length === 0) this.letters = this.templatesJson ? JSON.parse(this.templatesJson).letters || {} : (LETTER_TEMPLATES as any);
+    if (!this.rest["wrist"] && this.handRoot) this.collect(this.handRoot);
+  }
+
   showLetter(letter: string): boolean {
+    this.ensure();
     const t = this.letters[letter];
     if (!t) return false;
     this.pose(t.curls);

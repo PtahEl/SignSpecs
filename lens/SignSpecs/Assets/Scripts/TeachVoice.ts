@@ -31,12 +31,16 @@ export function clipKey(line: string): string | null {
   return null;
 }
 
+export const CLIP_NAMES: string[] = ["intro", "nice", "complete", "together", "apart", "point_up", "point_side", "point_down"]
+  .concat("ABCDEFGHIKLMNOPQRSTUVWXY".split("").map((c) => "letter_" + c))
+  .concat(...["thumb", "index", "middle", "ring", "pinky"].map((f) => ["straighten_" + f, "bend_" + f]));
+
 @component
 export class TeachVoice extends BaseScriptComponent {
-  @input audio: AudioComponent;
-  @input clips: AudioTrackAsset[];
-  @input lesson: LessonFlow;
-  @input guide: GuideHands;
+  @input @allowUndefined audio: AudioComponent;
+  @input @allowUndefined @hint("Optional: the clips are also loaded from Assets/Audio/Teach automatically") clips: AudioTrackAsset[];
+  @input @allowUndefined lesson: LessonFlow;
+  @input @allowUndefined guide: GuideHands;
   @input enabledAtStart: boolean = true;
   @input holdBeforeHint: number = 1.2;
   @input hintGapSeconds: number = 3.0;
@@ -48,9 +52,28 @@ export class TeachVoice extends BaseScriptComponent {
   private lastHintAt = -100;
   private lastHintSpoken = "";
 
+  private ready = false;
+
   onAwake(): void {
     this.enabled = this.enabledAtStart;
+    this.createEvent("UpdateEvent").bind(() => this.tick());
+    if (this.audio && this.lesson && this.guide) this.setup();
+  }
+
+  /** Wire to the lesson and load clips. Call after setting inputs from code. */
+  setup(): void {
+    if (this.ready) return;
+    this.ready = true;
     for (const c of this.clips || []) if (c) this.byName[c.name.replace(/\.[a-z0-9]+$/i, "")] = c;
+    for (const k of CLIP_NAMES) {
+      if (this.byName[k]) continue;
+      try {
+        this.byName[k] = requireAsset("../Audio/Teach/" + k + ".mp3") as AudioTrackAsset;
+      } catch (e) {
+        // not bundled; that line stays silent
+      }
+    }
+    print("[SignSpecs] TeachVoice: " + Object.keys(this.byName).length + " clips");
     this.lesson.onSay = (line) => this.say(line);
     this.guide.onHint = (line) => {
       if (line !== this.pendingHint) {
@@ -58,12 +81,11 @@ export class TeachVoice extends BaseScriptComponent {
         this.pendingSince = getTime();
       }
     };
-    this.createEvent("UpdateEvent").bind(() => this.tick());
   }
 
   toggle(): boolean {
     this.enabled = !this.enabled;
-    if (!this.enabled && this.audio.isPlaying()) this.audio.stop(false);
+    if (!this.enabled && this.audio && this.audio.isPlaying()) this.audio.stop(false);
     return this.enabled;
   }
 
@@ -75,7 +97,7 @@ export class TeachVoice extends BaseScriptComponent {
   }
 
   private tick(): void {
-    if (!this.enabled || !this.pendingHint) return;
+    if (!this.ready || !this.enabled || !this.pendingHint) return;
     const now = getTime();
     if (now - this.pendingSince < this.holdBeforeHint || now - this.lastHintAt < this.hintGapSeconds) return;
     if (this.audio.isPlaying() || this.pendingHint === this.lastHintSpoken) return;
@@ -86,7 +108,7 @@ export class TeachVoice extends BaseScriptComponent {
   }
 
   private play(key: string | null, interrupt: boolean): boolean {
-    if (!this.enabled || !key || !this.byName[key]) return false;
+    if (!this.ready || !this.audio || !this.enabled || !key || !this.byName[key]) return false;
     if (this.audio.isPlaying()) {
       if (!interrupt) return false;
       this.audio.stop(false);
