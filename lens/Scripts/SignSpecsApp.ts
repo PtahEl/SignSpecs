@@ -27,6 +27,7 @@ import { GuideHands } from "./GuideHands";
 import { LessonFlow } from "./LessonFlow";
 import { LessonPicker } from "./LessonPicker";
 import { ModeMenu } from "./ModeMenu";
+import { OnDeviceSpeller } from "./OnDeviceSpeller";
 import { TeachVoice } from "./TeachVoice";
 import { CameraStreamer } from "./CameraStreamer";
 import { SpeakAloud } from "./SpeakAloud";
@@ -267,8 +268,9 @@ export class SignSpecsApp extends BaseScriptComponent {
     mode.overlay = overlay;
     mode.indicator = indicator;
     mode.speakAloud = speak;
+    mode.onDevice = this.sceneObject.createComponent(OnDeviceSpeller.getTypeName()) as OnDeviceSpeller;
     mode.setup();
-    if (!this.internetModule) print("[SignSpecs] Live: set Internet Module, Server Url and Shared Token to connect");
+    if (!this.internetModule) print("[SignSpecs] Live: no PC server set, reading the wearer's fingerspelling on-device");
     return mode;
   }
 

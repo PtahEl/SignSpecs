@@ -9,6 +9,7 @@
  * Coverage: fingerspelling A–Z plus 25 listed signs (shared/vocabulary.json). Not general ASL.
  */
 import { CameraStreamer } from "./CameraStreamer";
+import { OnDeviceSpeller } from "./OnDeviceSpeller";
 import { SpeakAloud } from "./SpeakAloud";
 import { SubtitleOverlay } from "./SubtitleOverlay";
 import { TranslateClient } from "./TranslateClient";
@@ -21,6 +22,7 @@ export class TranslateMode extends BaseScriptComponent {
   @input @allowUndefined overlay: SubtitleOverlay;
   @input @allowUndefined indicator: TranslateIndicator;
   @input @allowUndefined speakAloud: SpeakAloud;
+  @input @allowUndefined @hint("Reads the wearer's own fingerspelling when the PC server isn't connected") onDevice: OnDeviceSpeller;
 
   @input
   @hint("Start Translate mode as soon as the Lens opens (handy for the first device test)")
@@ -49,6 +51,13 @@ export class TranslateMode extends BaseScriptComponent {
     if (this.speakAloud) this.speakAloud.bind(this.overlay.model);
     this.overlay.setVisible(false);
     this.indicator.setActive(false);
+    if (this.onDevice) {
+      this.onDevice.overlay = this.overlay;
+      this.onDevice.client = this.client;
+      this.onDevice.onRunningChanged = (r) => {
+        if (this.active) this.indicator.setActive(true, r ? "On-device: reading your fingerspelling" : "Reading the signer (PC)");
+      };
+    }
     if (this.startActive) this.setActive(true);
   }
 
@@ -79,6 +88,7 @@ export class TranslateMode extends BaseScriptComponent {
     // indicator first, so the camera never runs without it
     this.indicator.setActive(on);
     this.overlay.setVisible(on);
+    if (this.onDevice) this.onDevice.setActive(on);
     if (on) {
       this.client.connect();
       this.camera.start();

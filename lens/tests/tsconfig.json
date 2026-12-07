@@ -13,6 +13,7 @@
     "../Scripts/HandPose.ts",
     "../Scripts/TemplateMatcher.ts",
     "../Scripts/SubtitleModel.ts",
-    "../Scripts/Curriculum.ts"
+    "../Scripts/Curriculum.ts",
+    "../Scripts/Speller.ts"
   ]
 }
