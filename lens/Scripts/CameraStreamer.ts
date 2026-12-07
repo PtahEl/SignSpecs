@@ -28,6 +28,7 @@ import { TranslateClient } from "./TranslateClient";
 @component
 export class CameraStreamer extends BaseScriptComponent {
   @input
+  @allowUndefined
   client: TranslateClient;
 
   @input

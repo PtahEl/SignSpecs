@@ -18,6 +18,7 @@ import { ServerEvent, ServerFrame } from "./SubtitleModel";
 @component
 export class TranslateClient extends BaseScriptComponent {
   @input
+  @allowUndefined
   internetModule: InternetModule;
 
   @input
