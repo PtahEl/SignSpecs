@@ -34,7 +34,9 @@ export class GuideHandRig extends BaseScriptComponent {
   @input @hint("Root of the imported right.glb (the joints are found by name under it)") handRoot: SceneObject;
   @input @hint("RenderMeshVisual of the hand mesh, for the glow colour") @allowUndefined handMesh: RenderMeshVisual;
   @input @hint("Paste shared/templates_draft.json") templatesJson: string = "";
-  @input guideColor: vec4 = new vec4(0.5, 0.84, 1, 0.7);
+  @input @widget(new ColorWidget()) @hint("Iridescent purple: shimmers between these two") guideColorA: vec4 = new vec4(0.42, 0.2, 1.0, 0.92);
+  @input @widget(new ColorWidget()) guideColorB: vec4 = new vec4(0.62, 0.22, 0.95, 0.92);
+  @input @hint("Shimmer cycles per second (0 = solid colour)") shimmerSpeed: number = 0.35;
 
   private rest: { [name: string]: Rest } = {};
   private letters: { [k: string]: { curls: number[] } } = {};
@@ -42,7 +44,16 @@ export class GuideHandRig extends BaseScriptComponent {
   onAwake(): void {
     if (this.templatesJson) this.letters = JSON.parse(this.templatesJson).letters || {};
     this.collect(this.handRoot);
-    if (this.handMesh && this.handMesh.mainPass) this.handMesh.mainPass.baseColor = this.guideColor;
+    this.createEvent("UpdateEvent").bind(() => this.shimmer());
+  }
+
+  /** Cheap iridescence that works with any material: slowly sweep the base colour between A and B.
+   *  For a stronger effect, give the hand a Fresnel / iridescent graph material in Lens Studio. */
+  private shimmer(): void {
+    if (!this.handMesh || !this.handMesh.mainPass || !this.handRoot || !this.handRoot.enabled) return;
+    const u = 0.5 + 0.5 * Math.sin(getTime() * Math.PI * 2 * this.shimmerSpeed);
+    const a = this.guideColorA, b = this.guideColorB;
+    this.handMesh.mainPass.baseColor = new vec4(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, a.z + (b.z - a.z) * u, a.w + (b.w - a.w) * u);
   }
 
   /** Show the target handshape for a letter (no-op for letters without a template, e.g. J, Z). */
