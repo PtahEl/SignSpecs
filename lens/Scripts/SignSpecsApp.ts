@@ -15,7 +15,7 @@
  *
  * Layout (in front of where the wearer looks when the Lens starts):
  *   Teaching card + hint (top) · lesson picker / Welcome card (middle) · guide hand card (right)
- *   Live | Teaching glass buttons (bottom) · logo small in the upper-left corner, always visible.
+ *   Live | Teaching glass buttons (bottom) · logo small in the upper-right corner, always visible.
  */
 import { Button } from "UIKit.lspkg/Scripts/Components/Button/Button";
 import { Frame } from "UIKit.lspkg/Scripts/Components/Frame/Frame";
@@ -277,7 +277,7 @@ export class SignSpecsApp extends BaseScriptComponent {
     if (this.teachLabel) this.teachLabel.text = (mode === "teaching" ? "● " : "") + "Teaching";
   }
 
-  /** Small logo in the upper-left of the view, always on (like SubSpecs). */
+  /** Small logo in the upper-right of the view, always on (like SubSpecs). */
   private buildLogo(): void {
     if (!this.logo) return;
     const o = this.obj("CornerLogo", this.cameraObject);
@@ -287,7 +287,7 @@ export class SignSpecsApp extends BaseScriptComponent {
     img.stretchMode = StretchMode.Stretch;
     const aspect = this.logo.getHeight() / Math.max(1, this.logo.getWidth());
     const t = o.getTransform();
-    t.setLocalPosition(new vec3(-15, 10, -60));
+    t.setLocalPosition(new vec3(15, 10, -60));
     t.setLocalScale(new vec3(this.logoWidth / 2, (this.logoWidth * aspect) / 2, 1));
   }
 
