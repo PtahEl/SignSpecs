@@ -3,6 +3,9 @@
     python -m server.capture_stream                       # local: webcam → pipeline → on-screen subtitle
     python -m server.capture_stream --send ws://127.0.0.1:8765 --token <token>
                                                           # pretend to be the Specs: stream JPEGs to ws_server
+    python -m server.capture_stream --send ws://127.0.0.1:8765 --video clip.mp4
+                                                          # same, but stream a recorded clip at its own speed
+                                                          # (for subtitles burned into a copy: server/video_file.py)
 
 Point the webcam at a person fingerspelling (or at yourself). The window shows the landmarks,
 the current guess with confidence, and the subtitle line above the signer's head.
@@ -79,13 +82,17 @@ def run_local(camera: int) -> None:
         cv2.destroyAllWindows()
 
 
-async def run_sender(url: str, token: str, camera: int, fps: float, quality: int) -> None:
+async def run_sender(url: str, token: str, camera, fps: float, quality: int) -> None:
     import cv2
     import websockets
 
     cap = cv2.VideoCapture(camera)
     if not cap.isOpened():
-        sys.exit(f"could not open camera {camera}")
+        sys.exit(f"could not open {camera}")
+    is_file = isinstance(camera, str)
+    src_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    skip = max(1, round(src_fps / fps)) if is_file else 1
+    n = 0
     async with websockets.connect(url, max_size=None) as ws:
         await ws.send(json.dumps({"type": "hello", "token": token, "client": "webcam-test"}))
         print(await ws.recv())
@@ -103,10 +110,16 @@ async def run_sender(url: str, token: str, camera: int, fps: float, quality: int
                 ok, frame = cap.read()
                 if not ok:
                     break
+                n += 1
+                if is_file and (n - 1) % skip:
+                    continue
+                ts = (n - 1) / src_fps if is_file else time.monotonic() - t0
                 ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, quality])
-                await ws.send(json.dumps({"type": "frame", "ts": int((time.monotonic() - t0) * 1000),
+                await ws.send(json.dumps({"type": "frame", "ts": int(ts * 1000),
                                           "jpeg_b64": base64.b64encode(buf.tobytes()).decode()}))
-                await asyncio.sleep(1 / fps)
+                await asyncio.sleep(max(0.0, ts - (time.monotonic() - t0)) if is_file else 1 / fps)
+            if is_file:
+                await asyncio.sleep(2.0)  # let the last events arrive
         finally:
             rt.cancel()
             cap.release()
@@ -115,13 +128,14 @@ async def run_sender(url: str, token: str, camera: int, fps: float, quality: int
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--camera", type=int, default=0)
+    ap.add_argument("--video", default=None, help="stream this video file instead of the webcam (with --send)")
     ap.add_argument("--send", default=None, help="ws:// URL of a running ws_server")
     ap.add_argument("--token", default="")
     ap.add_argument("--fps", type=float, default=15)
     ap.add_argument("--quality", type=int, default=70)
     a = ap.parse_args()
     if a.send:
-        asyncio.run(run_sender(a.send, a.token or load_config().shared_token, a.camera, a.fps, a.quality))
+        asyncio.run(run_sender(a.send, a.token or load_config().shared_token, a.video or a.camera, a.fps, a.quality))
     else:
         run_local(a.camera)
 

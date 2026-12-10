@@ -8,12 +8,15 @@
 @component
 export class TranslateIndicator extends BaseScriptComponent {
   @input
+  @allowUndefined
   root: SceneObject;
 
   @input
+  @allowUndefined
   dot: SceneObject;
 
   @input
+  @allowUndefined
   label: Text;
 
   @input

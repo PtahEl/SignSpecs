@@ -55,3 +55,23 @@ class SignGRU(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:  # (B, T, D) → (B, C), from the last step
         h, _ = self.gru(self.proj(x))
         return self.head(h[:, -1])
+
+
+class SignSegmentNet(nn.Module):
+    """Whole-segment sign classifier: (B, 32, 132) → (B, C).
+
+    Adds frame-to-frame deltas inside the model (motion direction separates e.g. PLEASE's circle from
+    MY's tap), then a bidirectional GRU over the time-resampled segment and mean+max pooling.
+    The input contract stays (1, 32, 132), so the server and ONNX export do not change.
+    """
+
+    def __init__(self, in_dim: int = 132, num_classes: int = 9, hidden: int = 128, dropout: float = 0.2):
+        super().__init__()
+        self.proj = nn.Sequential(nn.Linear(2 * in_dim, hidden), nn.LayerNorm(hidden), nn.GELU(), nn.Dropout(dropout))
+        self.gru = nn.GRU(hidden, hidden, num_layers=2, batch_first=True, dropout=dropout, bidirectional=True)
+        self.head = nn.Sequential(nn.Dropout(dropout), nn.Linear(4 * hidden, num_classes))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        d = torch.cat([torch.zeros_like(x[:, :1]), x[:, 1:] - x[:, :-1]], dim=1) * 4.0
+        h, _ = self.gru(self.proj(torch.cat([x, d], dim=-1)))
+        return self.head(torch.cat([h.mean(1), h.amax(1)], dim=-1))

@@ -18,7 +18,7 @@ Nothing has been downloaded yet. Fill in the exact version / date / checksum whe
 | Source | Where | Version | How we get it | Status |
 |---|---|---|---|---|
 | FSboard | Kaggle dataset `googleai/fsboard` (link from the paper, arXiv 2407.15806) | TBD at download | `python -m ml.download fsboard` (needs a Kaggle account + API token) | Not downloaded. Needs the project owner's OK to create/use a Kaggle account and accept any Kaggle terms. Paper says CC BY 4.0, 147 Deaf signers, signer-disjoint splits (117/15/15). Its use terms ask to blur faces in publications and not to identify signers. |
-| PopSign ASL v1.0 | signdata.cc.gatech.edu/data/popsign_v1_0/ (per-sign .tar of videos) | v1.0 | `python -m ml.download popsign --all-vocab` | Not downloaded. Open access, CC BY 4.0, no account. Of our 25 signs, its "game" list has: hello, thank you, please, yes, no, water, bad, and MINE/MY ("Minemy"). The other 17 signs need another source. |
+| PopSign ASL v1.0 | signdata.cc.gatech.edu/data/popsign_v1_0/ (per-sign .tar of videos) | v1.0, `game` category, fetched 2026-12-04 | `python -m ml.popsign_stream` (streams each tar, keeps landmarks only) | **Used (subset).** Train split: every 5th clip of hello, thankyou, please, yes, no, water, bad, minemy (~110 clips each, 31 participants) plus 70 clips each of 12 non-vocabulary signs (cat, dog, mom, dad, blue, home, drink, sleep, food, look, happy, go) as the "other" class. Test split (held-out participants): ~40 clips per sign, 8 participants. Raw videos are not kept except a few test clips in the git-ignored data/demo/. Of our 25 signs only these 8 are in PopSign; the other 17 need another source. |
 | NVIDIA Signs | application | — | not scripted | TODO(license): apply for access; read the license before training. Needed for most of the 25 signs. |
 | ASL Citizen | Microsoft Research | — | not scripted | TODO(license): research/evaluation only; commercial use needs written permission. |
 | Kaggle asl-signs / asl-fingerspelling | Kaggle competitions | — | not scripted | TODO(license): competition rules not accepted. |
@@ -27,7 +27,7 @@ Nothing has been downloaded yet. Fill in the exact version / date / checksum whe
 
 | Tool | License | Use |
 |---|---|---|
-| MediaPipe Holistic (`mediapipe` Python package) | Apache 2.0 | Landmarks on the RTX server and for PopSign extraction |
+| MediaPipe Holistic Landmarker (`mediapipe` Tasks API, model `holistic_landmarker.task` from storage.googleapis.com) | Apache 2.0 | Landmarks on the RTX server and for PopSign extraction |
 | onnxruntime-gpu, TensorRT | MIT; NVIDIA TensorRT license | Inference on the RTX server |
 | `shared/templates_draft.json` | Ours | Draft handshape targets written from the standard ASL manual alphabet. Not measured, not advisor-reviewed. |
 

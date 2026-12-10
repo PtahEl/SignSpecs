@@ -1,0 +1,25 @@
+{
+  "labels": [
+    "sign_bad",
+    "sign_hello",
+    "sign_my",
+    "sign_no",
+    "sign_please",
+    "sign_thank_you",
+    "sign_water",
+    "sign_yes",
+    "other"
+  ],
+  "input": [
+    1,
+    32,
+    132
+  ],
+  "output": "logits",
+  "arch": "segment",
+  "input_meaning": "one hands-up segment, time-resampled to 32 frames (ml/features.resample_segment)",
+  "kind": "signs",
+  "normalization_version": 1,
+  "opset": 17,
+  "coverage_statement": "Fingerspelling A-Z plus 25 listed signs. SignSpecs does not translate ASL in general."
+}

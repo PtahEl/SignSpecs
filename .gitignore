@@ -29,3 +29,4 @@ lens/SignSpecs/PluginsUserPreferences/
 lens/SignSpecs/Support/
 lens/SignSpecs/*.lock
 lens/SignSpecs/.vscode/
+models/mediapipe/

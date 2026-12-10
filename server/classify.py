@@ -67,6 +67,7 @@ class Recognizer:
         self.templates = T.load_templates()
         self.static = self.ctc = self.signs = None
         self.sign_labels: list[str] = []
+        self.sign_text = {e["id"]: e.get("english", e["gloss"]) for e in L.SIGNS}
         if static_path and static_path.exists():
             _check_meta(static_path)
             self.static = make_session(static_path, providers, trt_cache)
@@ -103,6 +104,10 @@ class Recognizer:
         if not text:
             return None
         return text, float(math.prod(confs) ** (1 / len(confs)))  # geometric mean
+
+    def display(self, label: str) -> str:
+        """Sign id → subtitle text (the vocabulary's English gloss)."""
+        return self.sign_text.get(label, label)
 
     def sign(self, window132: np.ndarray) -> Optional[tuple[str, float]]:
         if self.signs is None:

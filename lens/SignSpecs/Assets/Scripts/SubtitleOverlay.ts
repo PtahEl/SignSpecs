@@ -15,17 +15,21 @@ import { SubtitleModel, SubtitleView, ServerEvent, ServerFrame } from "./Subtitl
 @component
 export class SubtitleOverlay extends BaseScriptComponent {
   @input
+  @allowUndefined
   @hint("Scene object that holds the subtitle (moved to sit above the signer)")
   anchorRoot: SceneObject;
 
   @input
+  @allowUndefined
   subtitleText: Text;
 
   @input
+  @allowUndefined
   @hint("Small text under the subtitle: confidence meter + status")
   confidenceText: Text;
 
   @input
+  @allowUndefined
   @hint("The wearer's camera (Camera object in the scene)")
   headCamera: SceneObject;
 

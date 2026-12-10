@@ -166,6 +166,15 @@ async def serve(cfg: Config, make_pipeline) -> None:
         await asyncio.Future()
 
 
+def letters_on(cfg: Config, rec) -> bool:
+    v = str(cfg.letters).lower()
+    if v in ("on", "true", "1"):
+        return True
+    if v in ("off", "false", "0"):
+        return False
+    return rec.static is not None or rec.signs is None
+
+
 def build_pipeline_factory(cfg: Config):
     from server.classify import Recognizer
     from server.decoder import SubtitleDecoder
@@ -179,7 +188,8 @@ def build_pipeline_factory(cfg: Config):
     def make():
         dec = SubtitleDecoder(cfg.confidence_threshold, cfg.letter_hold_s, cfg.word_pause_s, cfg.max_line_words,
                               respell=rec.spell if rec.ctc else None)
-        return TranslatePipeline(HolisticExtractor(swap_hands=cfg.swap_hands), rec, dec)
+        return TranslatePipeline(HolisticExtractor(swap_hands=cfg.swap_hands), rec, dec,
+                                 sign_threshold=cfg.sign_threshold, letters=letters_on(cfg, rec))
 
     return make
 
